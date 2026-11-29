@@ -157,7 +157,7 @@ static func from_save_state(save: Dictionary) -> ItemStack:
 
 const VOWELS := "aeiou"
 const CARDINALITY: Dictionary[int, String] = {
-	2: "extra ",
+	2: "double ",
 	3: "triple ",
 	4: "quadruple ",
 	5: "a lot of ",
