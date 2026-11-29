@@ -91,7 +91,7 @@ func update_stack_rendering():
 			child.queue_free()
 		# For recipes that handle rendering their own contents
 		match stack.item.name:
-			'cupcake_pan':
+			'cupcake_pan', 'cookie_sheet':
 				if (
 					stack.contents.size() > 0
 					and !stack.contents[0].item.is_category(ItemInfo.Category.PRODUCT)
@@ -199,6 +199,7 @@ static func render_recipe (
 		'cupcake_liner': return render_cupcake_liner(recipe, _modifiers)
 		'cupcake_frosting': return render_recipe_cake_piping(recipe, _modifiers)
 		'cookie_dough': return render_recipe_cookie_dough(recipe, _modifiers)
+		'cookie_sheet': return render_recipe_cookie_sheet(recipe, _modifiers, _contents)
 		'cookie': return render_recipe_cookie(recipe, _modifiers, _finishers)
 		'cookie_frosting': return render_recipe_cake_piping(recipe, _modifiers)
 		_:
@@ -410,6 +411,28 @@ static func render_recipe_cookie_dough(_recipe: Dictionary, _modifiers: Array[It
 	render_recipe_stack_modifiers(_modifiers, _recipe.flavoring_modifiers, texture)
 	render_recipe_stack_modifiers(_modifiers, _recipe.other_modifiers, texture)
 	render_recipe_layer(_recipe.other.bowl, texture)
+	return texture
+
+
+static func render_recipe_cookie_sheet(
+	_recipe: Dictionary,
+	_modifiers: Array[ItemStack],
+	_contents: Array[ItemStack],
+) -> Texture2D:
+	#print('render_recipe_cookie_sheet: ', _contents)
+	var texture = render_recipe_layer(_recipe.base.pan)
+	if (
+		(
+			_contents.size() > 0
+			and _contents[0].item.is_category(ItemInfo.Category.PRODUCT)
+		)
+		or _contents.size() == 0
+	):
+		return texture
+	draw_layer_into_texture(
+		texture,
+		render_recipe_cookie_dough(_recipe, _contents[0].modifiers),
+	)
 	return texture
 
 

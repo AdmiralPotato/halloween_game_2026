@@ -719,8 +719,15 @@
 			}
 		}
 	},
-	"cookie_dough_on_sheet": {
+	"cookie_sheet": {
 		"base": {
+			"pan": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-other.png",
+				"x": 7,
+				"y": 2
+			},
 			"root": {
 				"type": "multi",
 				"mode": "mix",
@@ -8142,17 +8149,6 @@
 				"mode": "mix",
 				"file": "TILES-other.png",
 				"x": 6,
-				"y": 2
-			}
-		}
-	},
-	"cookie_sheet": {
-		"base": {
-			"root": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-other.png",
-				"x": 7,
 				"y": 2
 			}
 		}

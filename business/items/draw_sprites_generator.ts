@@ -252,9 +252,10 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 			bowl: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough, x: 2, y: 0 }
 		}
 	},
-	cookie_dough_on_sheet: {
+	cookie_sheet: {
 		// Always draw:
 		base: {
+			pan: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 7, y: 2 },
 			root: quickComboTile(comboSpriteInfo.cookie_dough_on_sheet, 'mix', '#e2c49c', '#ad774b'),
 		},
 		// Draw once per count in modifiers:
@@ -732,7 +733,6 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 			return composite;
 		},{})),
 	bowl: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 6, y: 2 }}},
-	cookie_sheet: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 7, y: 2 }}},
 	cake_pan: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.batter_in_cake_pan, x: 2, y: 0 }}},
 	whipped_cream_piping_bag: {
 		base: {
