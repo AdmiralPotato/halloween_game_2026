@@ -397,7 +397,8 @@ static func render_recipe_frosting(_recipe: Dictionary, _modifiers: Array[ItemSt
 	for modifier in _modifiers:
 		var flavor_modifier: Dictionary = _recipe.flavoring_modifiers[modifier.item.name]
 		if flavor_modifier:
-			label_key += modifier.item.name
+			if label_key != modifier.item.name:
+				label_key += modifier.item.name
 			if modifier.item.name == 'cocoa_powder':
 				has_chocolate = true
 			for i in modifier.count:
