@@ -79,19 +79,26 @@ func update_stack_rendering():
 		return
 	if stack:
 		var render_stack = stack
+		var render_stack_count = render_stack.count
 		var render_contents = stack.contents
 		if stack.item:
 			if stack.item.name == 'bowl' and stack.contents.size() > 0:
-				var contents_with_own_bowl: Array[ItemStack] = []
 				var remaining_contents: Array[ItemStack] = []
+				var first_bowl: ItemStack = null
 				for substack in stack.contents:
-					match substack.item.name:
-						'cookie_dough', 'cake_batter':
-							contents_with_own_bowl.append(substack)
-						_:
-							remaining_contents.append(substack)
-				if contents_with_own_bowl.size() > 0:
-					render_stack = contents_with_own_bowl[0]
+					if not first_bowl:
+						match substack.item.name:
+							'cookie_dough', 'cake_batter':
+								first_bowl = substack
+								render_stack = substack
+								render_stack_count = substack.count
+							_:
+								remaining_contents.append(substack)
+					elif first_bowl and first_bowl.is_stackable(substack):
+						render_stack_count += substack.count
+					elif first_bowl and !first_bowl.is_stackable(substack):
+						remaining_contents.append(substack)
+						continue
 				render_contents = remaining_contents
 			$Sprite.texture = render_recipe(
 				render_stack.item.name,
@@ -99,8 +106,8 @@ func update_stack_rendering():
 				render_stack.finishers,
 				render_contents,
 			)
-			$Count.text = str(stack.count)
-			$Count.visible = stack.count > 1
+			$Count.text = str(render_stack_count)
+			$Count.visible = render_stack_count > 1
 		for child in $Contents.get_children():
 			child.queue_free()
 		# For recipes that handle rendering their own contents
@@ -110,6 +117,8 @@ func update_stack_rendering():
 					stack.contents.size() > 0
 					and !stack.contents[0].item.is_category(ItemInfo.Category.PRODUCT)
 				):
+					$Count.text = str(render_contents.size())
+					$Count.visible = render_contents.size() > 1
 					return
 		var filtered_contents := render_contents.filter(
 				func(s: ItemStack): return s != null
