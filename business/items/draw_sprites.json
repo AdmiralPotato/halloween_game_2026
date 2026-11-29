@@ -1513,6 +1513,34 @@
 				"file": "TILES-cookie-baked.png",
 				"x": 3,
 				"y": 2
+			},
+			"white_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cookie-baked.png",
+				"x": 7,
+				"y": 2
+			},
+			"red_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cookie-baked.png",
+				"x": 8,
+				"y": 2
+			},
+			"yellow_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cookie-baked.png",
+				"x": 9,
+				"y": 2
+			},
+			"blue_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cookie-baked.png",
+				"x": 10,
+				"y": 2
 			}
 		}
 	},
@@ -2298,6 +2326,34 @@
 				"mode": "mix",
 				"file": "TILES-cupcake-baked.png",
 				"x": 3,
+				"y": 2
+			},
+			"white_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cupcake-baked.png",
+				"x": 7,
+				"y": 2
+			},
+			"red_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cupcake-baked.png",
+				"x": 8,
+				"y": 2
+			},
+			"yellow_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cupcake-baked.png",
+				"x": 9,
+				"y": 2
+			},
+			"blue_candied_flowers": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cupcake-baked.png",
+				"x": 10,
 				"y": 2
 			}
 		},

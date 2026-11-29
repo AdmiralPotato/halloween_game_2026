@@ -306,6 +306,10 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 1, y: 2 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 2, y: 2 },
 			hard_candy_bats:       { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 3, y: 2 },
+			white_candied_flowers: { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 7, y: 2 },
+			red_candied_flowers:   { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 8, y: 2 },
+			yellow_candied_flowers:{ type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 9, y: 2 },
+			blue_candied_flowers:  { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 10, y: 2 },
 		}
 	},
 	cookie_frosting: {
@@ -355,6 +359,10 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 1, y: 2 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 2, y: 2 },
 			hard_candy_bats:       { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 3, y: 2 },
+			white_candied_flowers: { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 7, y: 2 },
+			red_candied_flowers:   { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 8, y: 2 },
+			yellow_candied_flowers:{ type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 9, y: 2 },
+			blue_candied_flowers:  { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 10, y: 2 },
 		},
 		liner: {
 			root: {
