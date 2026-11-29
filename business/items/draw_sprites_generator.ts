@@ -367,7 +367,7 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 		// If the liner is specified, draw the specific one now; if none specified, draw "pale"
 		liner: makeLiners(comboSpriteInfo.cupcake_liner),
 	},
-	batter_in_cake_pan: {
+	cake_pan: {
 		// Always draw:
 		other: {
 			pan: { type: 'sprite', mode: 'mix', file: fileNames.batter_in_cake_pan, x: 2, y: 0 },
@@ -733,7 +733,6 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 			return composite;
 		},{})),
 	bowl: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 6, y: 2 }}},
-	cake_pan: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.batter_in_cake_pan, x: 2, y: 0 }}},
 	whipped_cream_piping_bag: {
 		base: {
 			root: quickComboTile(

@@ -2605,7 +2605,7 @@
 			}
 		}
 	},
-	"batter_in_cake_pan": {
+	"cake_pan": {
 		"other": {
 			"pan": {
 				"type": "sprite",
@@ -8150,17 +8150,6 @@
 				"file": "TILES-other.png",
 				"x": 6,
 				"y": 2
-			}
-		}
-	},
-	"cake_pan": {
-		"base": {
-			"root": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-batter-in-cake-pan.png",
-				"x": 2,
-				"y": 0
 			}
 		}
 	},
