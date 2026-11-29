@@ -78,12 +78,26 @@ func update_stack_rendering():
 			ready.connect(update_stack_rendering, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 		return
 	if stack:
+		var render_stack = stack
+		var render_contents = stack.contents
 		if stack.item:
+			if stack.item.name == 'bowl' and stack.contents.size() > 0:
+				var contents_with_own_bowl: Array[ItemStack] = []
+				var remaining_contents: Array[ItemStack] = []
+				for substack in stack.contents:
+					match substack.item.name:
+						'cookie_dough', 'cake_batter':
+							contents_with_own_bowl.append(substack)
+						_:
+							remaining_contents.append(substack)
+				if contents_with_own_bowl.size() > 0:
+					render_stack = contents_with_own_bowl[0]
+				render_contents = remaining_contents
 			$Sprite.texture = render_recipe(
-				stack.item.name,
-				stack.modifiers,
-				stack.finishers,
-				stack.contents,
+				render_stack.item.name,
+				render_stack.modifiers,
+				render_stack.finishers,
+				render_contents,
 			)
 			$Count.text = str(stack.count)
 			$Count.visible = stack.count > 1
@@ -97,7 +111,7 @@ func update_stack_rendering():
 					and !stack.contents[0].item.is_category(ItemInfo.Category.PRODUCT)
 				):
 					return
-		var filtered_contents := stack.contents.filter(
+		var filtered_contents := render_contents.filter(
 				func(s: ItemStack): return s != null
 		)
 		var contents_size := filtered_contents.size()
