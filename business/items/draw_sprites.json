@@ -719,6 +719,343 @@
 			}
 		}
 	},
+	"cookie_dough_naked": {
+		"base": {
+			"root": {
+				"type": "multi",
+				"mode": "mix",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#e2c49c"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#ad774b"
+					}
+				]
+			}
+		},
+		"flavoring_modifiers": {
+			"cocoa_powder": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#9e8374"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#63453a"
+					}
+				]
+			},
+			"cherry_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#c98699"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#7b394c"
+					}
+				]
+			},
+			"raspberry_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#f3a9c8"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#ad497c"
+					}
+				]
+			},
+			"strawberry_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#e39fac"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#c05a65"
+					}
+				]
+			},
+			"orange_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#f3c370"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#b37537"
+					}
+				]
+			},
+			"almond_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#c4b39e"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#88734f"
+					}
+				]
+			},
+			"caramel_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#c7a16e"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#8d5f2e"
+					}
+				]
+			},
+			"lemon_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#f7ee93"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#c49d2c"
+					}
+				]
+			},
+			"lime_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#bedc73"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#66893d"
+					}
+				]
+			},
+			"mint_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#b5e0ce"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#569577"
+					}
+				]
+			},
+			"blueberry_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#7aa3c4"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#385f95"
+					}
+				]
+			},
+			"ube_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#a9a4c9"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#65639e"
+					}
+				]
+			},
+			"grape_flavoring": {
+				"type": "multi",
+				"mode": "multiply",
+				"sprites": [
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 0,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#b383cd"
+					},
+					{
+						"file": "TILES-dough-naked.png",
+						"x": 1,
+						"y": 0,
+						"type": "sprite",
+						"mode": "mix",
+						"colorize": "#6b477b"
+					}
+				]
+			}
+		},
+		"other_modifiers": {
+			"chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-dough-naked.png",
+				"x": 0,
+				"y": 1
+			},
+			"white_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-dough-naked.png",
+				"x": 1,
+				"y": 1
+			},
+			"dark_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-dough-naked.png",
+				"x": 2,
+				"y": 1
+			}
+		}
+	},
 	"cookie_sheet": {
 		"base": {
 			"pan": {
@@ -1437,27 +1774,6 @@
 			}
 		},
 		"doodads": {
-			"chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cookie-baked.png",
-				"x": 0,
-				"y": 1
-			},
-			"white_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cookie-baked.png",
-				"x": 1,
-				"y": 1
-			},
-			"dark_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cookie-baked.png",
-				"x": 2,
-				"y": 1
-			},
 			"chocolate_sprinkles": {
 				"type": "sprite",
 				"mode": "mix",
@@ -1484,6 +1800,27 @@
 				"mode": "mix",
 				"file": "TILES-cookie-baked.png",
 				"x": 6,
+				"y": 1
+			},
+			"chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cookie-baked.png",
+				"x": 0,
+				"y": 1
+			},
+			"white_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cookie-baked.png",
+				"x": 1,
+				"y": 1
+			},
+			"dark_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cookie-baked.png",
+				"x": 2,
 				"y": 1
 			},
 			"candy_corn": {
@@ -2251,27 +2588,6 @@
 			}
 		},
 		"doodads": {
-			"chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cupcake-baked.png",
-				"x": 0,
-				"y": 1
-			},
-			"white_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cupcake-baked.png",
-				"x": 1,
-				"y": 1
-			},
-			"dark_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cupcake-baked.png",
-				"x": 2,
-				"y": 1
-			},
 			"chocolate_sprinkles": {
 				"type": "sprite",
 				"mode": "mix",
@@ -2298,6 +2614,27 @@
 				"mode": "mix",
 				"file": "TILES-cupcake-baked.png",
 				"x": 6,
+				"y": 1
+			},
+			"chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cupcake-baked.png",
+				"x": 0,
+				"y": 1
+			},
+			"white_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cupcake-baked.png",
+				"x": 1,
+				"y": 1
+			},
+			"dark_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cupcake-baked.png",
+				"x": 2,
 				"y": 1
 			},
 			"candy_corn": {
@@ -4439,27 +4776,6 @@
 			}
 		},
 		"doodads_without_piping": {
-			"chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake.png",
-				"x": 7,
-				"y": 1
-			},
-			"white_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake.png",
-				"x": 8,
-				"y": 1
-			},
-			"dark_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake.png",
-				"x": 9,
-				"y": 1
-			},
 			"chocolate_sprinkles": {
 				"type": "sprite",
 				"mode": "mix",
@@ -4486,6 +4802,27 @@
 				"mode": "mix",
 				"file": "TILES-cake.png",
 				"x": 13,
+				"y": 1
+			},
+			"chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake.png",
+				"x": 7,
+				"y": 1
+			},
+			"white_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake.png",
+				"x": 8,
+				"y": 1
+			},
+			"dark_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake.png",
+				"x": 9,
 				"y": 1
 			},
 			"candy_corn": {
@@ -4546,27 +4883,6 @@
 			}
 		},
 		"doodads_with_piping": {
-			"chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake.png",
-				"x": 7,
-				"y": 2
-			},
-			"white_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake.png",
-				"x": 8,
-				"y": 2
-			},
-			"dark_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake.png",
-				"x": 9,
-				"y": 2
-			},
 			"chocolate_sprinkles": {
 				"type": "sprite",
 				"mode": "mix",
@@ -4593,6 +4909,27 @@
 				"mode": "mix",
 				"file": "TILES-cake.png",
 				"x": 13,
+				"y": 2
+			},
+			"chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake.png",
+				"x": 7,
+				"y": 2
+			},
+			"white_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake.png",
+				"x": 8,
+				"y": 2
+			},
+			"dark_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake.png",
+				"x": 9,
 				"y": 2
 			},
 			"candy_corn": {
@@ -5702,27 +6039,6 @@
 			}
 		},
 		"doodads_without_piping": {
-			"chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake-slice.png",
-				"x": 7,
-				"y": 1
-			},
-			"white_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake-slice.png",
-				"x": 8,
-				"y": 1
-			},
-			"dark_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake-slice.png",
-				"x": 9,
-				"y": 1
-			},
 			"chocolate_sprinkles": {
 				"type": "sprite",
 				"mode": "mix",
@@ -5749,6 +6065,27 @@
 				"mode": "mix",
 				"file": "TILES-cake-slice.png",
 				"x": 13,
+				"y": 1
+			},
+			"chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake-slice.png",
+				"x": 7,
+				"y": 1
+			},
+			"white_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake-slice.png",
+				"x": 8,
+				"y": 1
+			},
+			"dark_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake-slice.png",
+				"x": 9,
 				"y": 1
 			},
 			"candy_corn": {
@@ -5809,27 +6146,6 @@
 			}
 		},
 		"doodads_with_piping": {
-			"chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake-slice.png",
-				"x": 7,
-				"y": 2
-			},
-			"white_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake-slice.png",
-				"x": 8,
-				"y": 2
-			},
-			"dark_chocolate_chips": {
-				"type": "sprite",
-				"mode": "mix",
-				"file": "TILES-cake-slice.png",
-				"x": 9,
-				"y": 2
-			},
 			"chocolate_sprinkles": {
 				"type": "sprite",
 				"mode": "mix",
@@ -5856,6 +6172,27 @@
 				"mode": "mix",
 				"file": "TILES-cake-slice.png",
 				"x": 13,
+				"y": 2
+			},
+			"chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake-slice.png",
+				"x": 7,
+				"y": 2
+			},
+			"white_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake-slice.png",
+				"x": 8,
+				"y": 2
+			},
+			"dark_chocolate_chips": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-cake-slice.png",
+				"x": 9,
 				"y": 2
 			},
 			"candy_corn": {

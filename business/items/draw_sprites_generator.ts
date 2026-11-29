@@ -28,6 +28,7 @@ const fileNames: Record<string, string> = {
 	batter_in_cake_pan: 'TILES-batter-in-cake-pan.png',
 	batter_in_cupcake_pan: 'TILES-batter-in-cupcake-pan.png',
 	cookie_dough: 'TILES-dough.png',
+	cookie_dough_naked: 'TILES-dough-naked.png',
 	cookie_dough_on_sheet: 'TILES-dough-on-sheet.png',
 	frosting: 'TILES-frosting.png',
 	other: 'TILES-other.png',
@@ -51,6 +52,10 @@ const comboSpriteInfo: Record<string, ComboSpriteInfo> = {
 	cookie_dough: {
 		light: { file: fileNames.cookie_dough, x: 0, y: 0 },
 		dark: { file: fileNames.cookie_dough, x: 1, y: 0 },
+	},
+	cookie_dough_naked: {
+		light: { file: fileNames.cookie_dough_naked, x: 0, y: 0 },
+		dark: { file: fileNames.cookie_dough_naked, x: 1, y: 0 },
 	},
 	cookie_dough_on_sheet: {
 		light: { file: fileNames.cookie_dough_on_sheet, x: 0, y: 0 },
@@ -252,6 +257,22 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 			bowl: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough, x: 2, y: 0 }
 		}
 	},
+	cookie_dough_naked: {
+		// Always draw:
+		base: {
+			root: quickComboTile(comboSpriteInfo.cookie_dough_naked, 'mix', '#e2c49c', '#ad774b'),
+		},
+		// Draw once per count in modifiers:
+		flavoring_modifiers: {
+			...makeFlavorings(comboSpriteInfo.cookie_dough_naked),
+		},
+		// Draw once if any quantity is present in modifiers:
+		other_modifiers: {
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_naked, x: 0, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_naked, x: 1, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_naked, x: 2, y: 1 },
+		},
+	},
 	cookie_sheet: {
 		// Always draw:
 		base: {
@@ -295,13 +316,13 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 		},
 		// If there are doodads, draw them now:
 		doodads: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 0, y: 1 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 1, y: 1 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 2, y: 1 },
 			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 3, y: 1 },
 			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 4, y: 1 },
 			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 5, y: 1 },
 			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 6, y: 1 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 0, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 1, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 2, y: 1 },
 			candy_corn:            { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 0, y: 2 },
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 1, y: 2 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cookie, x: 2, y: 2 },
@@ -348,13 +369,13 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 		},
 		// If there are doodads, draw them now:
 		doodads: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 0, y: 1 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 1, y: 1 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 2, y: 1 },
 			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 3, y: 1 },
 			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 4, y: 1 },
 			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 5, y: 1 },
 			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 6, y: 1 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 0, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 1, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 2, y: 1 },
 			candy_corn:            { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 0, y: 2 },
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 1, y: 2 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cupcake, x: 2, y: 2 },
@@ -467,13 +488,13 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 		},
 		// If there are doodads, draw them this way if there was NO PIPING drawn:
 		doodads_without_piping: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 7, y: 1 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 8, y: 1 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 9, y: 1 },
 			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 10, y: 1 },
 			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 11, y: 1 },
 			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.cake, x: 12, y: 1 },
 			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 13, y: 1 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 7, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 8, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 9, y: 1 },
 			candy_corn:            { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 10, y: 3 },
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 11, y: 3 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 12, y: 3 },
@@ -485,13 +506,13 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 		},
 		// ...But draw them this way if there WAS piping drawn:
 		doodads_with_piping: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 7, y: 2 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 8, y: 2 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 9, y: 2 },
 			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 10, y: 2 },
 			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 11, y: 2 },
 			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.cake, x: 12, y: 2 },
 			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 13, y: 2 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 7, y: 2 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 8, y: 2 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 9, y: 2 },
 			candy_corn:            { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 10, y: 4 },
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 11, y: 4 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cake, x: 12, y: 4 },
@@ -554,13 +575,13 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 		},
 		// If there are doodads, draw them this way if there was NO PIPING drawn:
 		doodads_without_piping: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 7, y: 1 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 8, y: 1 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 9, y: 1 },
 			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 10, y: 1 },
 			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 11, y: 1 },
 			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 12, y: 1 },
 			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 13, y: 1 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 7, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 8, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 9, y: 1 },
 			candy_corn:            { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 10, y: 3 },
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 11, y: 3 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 12, y: 3 },
@@ -572,13 +593,13 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 		},
 		// ...But draw them this way if there WAS piping drawn:
 		doodads_with_piping: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 7, y: 2 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 8, y: 2 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 9, y: 2 },
 			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 10, y: 2 },
 			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 11, y: 2 },
 			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 12, y: 2 },
 			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 13, y: 2 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 7, y: 2 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 8, y: 2 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 9, y: 2 },
 			candy_corn:            { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 10, y: 4 },
 			hard_candy_eyeballs:   { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 11, y: 4 },
 			hard_candy_ghosts:     { type: 'sprite', mode: 'mix', file: fileNames.cake_slice, x: 12, y: 4 },
