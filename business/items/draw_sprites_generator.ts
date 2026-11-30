@@ -27,8 +27,8 @@ const fileNames: Record<string, string> = {
 	cupcake: 'TILES-cupcake-baked.png',
 	batter_in_cake_pan: 'TILES-batter-in-cake-pan.png',
 	batter_in_cupcake_pan: 'TILES-batter-in-cupcake-pan.png',
-	cookie_dough: 'TILES-dough.png',
-	cookie_dough_naked: 'TILES-dough-naked.png',
+	cookie_dough: 'TILES-dough-naked.png',
+	cookie_dough_in_bowl: 'TILES-dough.png',
 	cookie_dough_on_sheet: 'TILES-dough-on-sheet.png',
 	frosting: 'TILES-frosting.png',
 	other: 'TILES-other.png',
@@ -53,9 +53,9 @@ const comboSpriteInfo: Record<string, ComboSpriteInfo> = {
 		light: { file: fileNames.cookie_dough, x: 0, y: 0 },
 		dark: { file: fileNames.cookie_dough, x: 1, y: 0 },
 	},
-	cookie_dough_naked: {
-		light: { file: fileNames.cookie_dough_naked, x: 0, y: 0 },
-		dark: { file: fileNames.cookie_dough_naked, x: 1, y: 0 },
+	cookie_dough_in_bowl: {
+		light: { file: fileNames.cookie_dough_in_bowl, x: 0, y: 0 },
+		dark: { file: fileNames.cookie_dough_in_bowl, x: 1, y: 0 },
 	},
 	cookie_dough_on_sheet: {
 		light: { file: fileNames.cookie_dough_on_sheet, x: 0, y: 0 },
@@ -252,26 +252,26 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough, x: 1, y: 1 },
 			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough, x: 2, y: 1 },
 		},
-		// Always draw:
-		other: {
-			bowl: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough, x: 2, y: 0 }
-		}
 	},
-	cookie_dough_naked: {
+	cookie_dough_in_bowl: {
 		// Always draw:
 		base: {
-			root: quickComboTile(comboSpriteInfo.cookie_dough_naked, 'mix', '#e2c49c', '#ad774b'),
+			root: quickComboTile(comboSpriteInfo.cookie_dough_in_bowl, 'mix', '#e2c49c', '#ad774b'),
 		},
 		// Draw once per count in modifiers:
 		flavoring_modifiers: {
-			...makeFlavorings(comboSpriteInfo.cookie_dough_naked),
+			...makeFlavorings(comboSpriteInfo.cookie_dough_in_bowl),
 		},
 		// Draw once if any quantity is present in modifiers:
 		other_modifiers: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_naked, x: 0, y: 1 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_naked, x: 1, y: 1 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_naked, x: 2, y: 1 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_in_bowl, x: 0, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_in_bowl, x: 1, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_in_bowl, x: 2, y: 1 },
 		},
+		// Always draw:
+		other: {
+			bowl: { type: 'sprite', mode: 'mix', file: fileNames.cookie_dough_in_bowl, x: 2, y: 0 }
+		}
 	},
 	cookie_sheet: {
 		// Always draw:
@@ -739,7 +739,7 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 	sugar: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 2, y: 2 }}},
 	cocoa_powder: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 3, y: 2 }}},
 	flour: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 4, y: 2 }}},
-	chocolate_bar_naked: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 5, y: 2 }}},
+	chocolate_bar_unwrapped: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 5, y: 2 }}},
 	cherry_flavoring: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 0, y: 3 }}},
 	raspberry_flavoring: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 1, y: 3 }}},
 	strawberry_flavoring: {base:{root: { type: 'sprite', mode: 'mix', file: fileNames.other, x: 2, y: 3 }}},

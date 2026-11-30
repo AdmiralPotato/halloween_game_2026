@@ -83,6 +83,7 @@ func update_stack_rendering():
 		$Count.visible = true
 		return
 	var render_stack = stack
+	var render_stack_item_name = render_stack.item.name
 	var render_stack_count = render_stack.count
 	var render_contents = stack.contents
 	var first_bowl: ItemStack = null
@@ -95,7 +96,7 @@ func update_stack_rendering():
 			for substack in stack.contents:
 				if not first_bowl:
 					match substack.item.name:
-						'cookie_dough', 'cake_batter':
+						'cookie_dough', 'cake_batter', 'whipped_cream':
 							first_bowl = substack
 							render_stack_count = substack.count
 						_:
@@ -106,9 +107,12 @@ func update_stack_rendering():
 					remaining_contents.append(substack)
 			if stack.item.name == 'bowl' and first_bowl:
 				render_stack = first_bowl
+				render_stack_item_name = render_stack.item.name
+				if render_stack.item.matches_spec('cookie_dough'):
+					render_stack_item_name += '_in_bowl'
 			render_contents = remaining_contents
 		$Sprite.texture = render_recipe(
-			render_stack.item.name,
+			render_stack_item_name,
 			render_stack.modifiers,
 			render_stack.finishers,
 			render_stack.contents if stack.item.name != 'bowl' or not first_bowl else render_contents,
@@ -203,7 +207,7 @@ static func render_recipe (
 	_finishers: Array[ItemStack] = [],
 	_contents: Array[ItemStack] = [],
 ) -> Texture2D:
-	#print('render_recipe: recipe_name: ', recipe_name)
+	print('render_recipe: recipe_name: ', recipe_name)
 	if not recipe_name in ItemNode.recipe_render_data:
 		push_warning('render_recipe: NO RENDER DATA FOR RECIPE: ', recipe_name)
 		return make_unimplemented_texture()
@@ -211,7 +215,7 @@ static func render_recipe (
 	match recipe_name:
 		'frosting': return render_recipe_frosting(recipe, _modifiers)
 		'piping_bag': return render_recipe_frosting(recipe, _modifiers)
-		'cake_batter': return render_recipe_cookie_dough(recipe, _modifiers)
+		'cake_batter': return render_recipe_cookie_dough_in_bowl(recipe, _modifiers)
 		'cake': return render_recipe_cake(recipe, _modifiers, _finishers)
 		'cake_pan': return render_recipe_cake_pan(recipe, _modifiers, _contents)
 		'cake_piping': return render_recipe_cake_piping(recipe, _modifiers)
@@ -224,6 +228,7 @@ static func render_recipe (
 		'cupcake_liner': return render_cupcake_liner(recipe, _modifiers)
 		'cupcake_frosting': return render_recipe_cake_piping(recipe, _modifiers)
 		'cookie_dough': return render_recipe_cookie_dough(recipe, _modifiers)
+		'cookie_dough_in_bowl': return render_recipe_cookie_dough_in_bowl(recipe, _modifiers)
 		'cookie_sheet': return render_recipe_cookie_sheet(recipe, _modifiers, _contents)
 		'cookie': return render_recipe_cookie(recipe, _modifiers, _finishers)
 		'cookie_frosting': return render_recipe_cake_piping(recipe, _modifiers)
@@ -436,6 +441,11 @@ static func render_recipe_cookie_dough(_recipe: Dictionary, _modifiers: Array[It
 	var texture = render_recipe_layer(_recipe.base.root)
 	render_recipe_stack_modifiers(_modifiers, _recipe.flavoring_modifiers, texture)
 	render_recipe_stack_modifiers(_modifiers, _recipe.other_modifiers, texture)
+	return texture
+
+static func render_recipe_cookie_dough_in_bowl(_recipe: Dictionary, _modifiers: Array[ItemStack]) -> Texture2D:
+	#print('render_recipe_cookie_dough_in_bowl: ', _modifiers)
+	var texture = render_recipe_cookie_dough(_recipe, _modifiers)
 	render_recipe_layer(_recipe.other.bowl, texture)
 	return texture
 
@@ -454,7 +464,7 @@ static func render_recipe_cookie_sheet(
 		or _contents.size() == 0
 	):
 		return render_recipe_layer(_recipe.base.pan)
-	return render_recipe_cookie_dough(_recipe, _contents[0].modifiers)
+	return render_recipe_cookie_dough_in_bowl(_recipe, _contents[0].modifiers)
 
 
 static func render_recipe_cookie(_recipe: Dictionary, _modifiers: Array[ItemStack], _finishers: Array[ItemStack]) -> Texture2D:
