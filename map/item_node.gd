@@ -77,70 +77,71 @@ func update_stack_rendering():
 		if not Engine.is_editor_hint():
 			ready.connect(update_stack_rendering, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 		return
-	if stack:
-		var render_stack = stack
-		var render_stack_count = render_stack.count
-		var render_contents = stack.contents
-		if stack.item:
-			if stack.item.name == 'bowl' and stack.contents.size() > 0:
-				var remaining_contents: Array[ItemStack] = []
-				var first_bowl: ItemStack = null
-				for substack in stack.contents:
-					if not first_bowl:
-						match substack.item.name:
-							'cookie_dough', 'cake_batter':
-								first_bowl = substack
-								render_stack = substack
-								render_stack_count = substack.count
-							_:
-								remaining_contents.append(substack)
-					elif first_bowl and first_bowl.is_stackable(substack):
-						render_stack_count += substack.count
-					elif first_bowl and !first_bowl.is_stackable(substack):
-						remaining_contents.append(substack)
-						continue
-				render_contents = remaining_contents
-			$Sprite.texture = render_recipe(
-				render_stack.item.name,
-				render_stack.modifiers,
-				render_stack.finishers,
-				render_contents,
-			)
-			$Count.text = str(render_stack_count)
-			$Count.visible = render_stack_count > 1
-		for child in $Contents.get_children():
-			child.queue_free()
-		# For recipes that handle rendering their own contents
-		match stack.item.name:
-			'cookie_sheet', 'cupcake_pan', 'cake_pan':
-				if (
-					stack.contents.size() > 0
-					and !stack.contents[0].item.is_category(ItemInfo.Category.PRODUCT)
-				):
-					$Count.text = str(render_contents.size())
-					$Count.visible = render_contents.size() > 1
-					return
-		var filtered_contents := render_contents.filter(
-				func(s: ItemStack): return s != null
-		)
-		var contents_size := filtered_contents.size()
-		var cols := int(ceil(sqrt(contents_size)))
-		var index := 0
-		for contained in filtered_contents:
-			var cell = Vector2i(index % cols, floor(float(index) / cols))
-			index += 1
-			var node = make_node(contained)
-			$Contents.add_child(node)
-			node.transform = Transform3D(
-				Basis().scaled(Vector3.ONE * BASE_SCALE / cols),
-				(Vector3(-1, 0, -1) * BASE_SCALE / 2 \
-					if cols > 1 else Vector3.ZERO) + \
-				Vector3(cell.x, 0, cell.y) * BASE_SCALE / max(cols - 1, 1),
-			)
-	else:
+	if !stack:
 		$Sprite.texture = make_unimplemented_texture()
 		$Count.text = '0'
 		$Count.visible = true
+		return
+	var render_stack = stack
+	var render_stack_count = render_stack.count
+	var render_contents = stack.contents
+	var first_bowl: ItemStack = null
+	if stack.item:
+		if (
+			stack.item.is_category(ItemInfo.Category.CONTAINER)
+			and stack.contents.size() > 0
+		):
+			var remaining_contents: Array[ItemStack] = []
+			for substack in stack.contents:
+				if not first_bowl:
+					match substack.item.name:
+						'cookie_dough', 'cake_batter':
+							first_bowl = substack
+							render_stack_count = substack.count
+						_:
+							remaining_contents.append(substack)
+				elif first_bowl.is_stackable(substack):
+					render_stack_count += substack.count
+				else:
+					remaining_contents.append(substack)
+			if stack.item.name == 'bowl':
+				render_stack = first_bowl
+			render_contents = remaining_contents
+		$Sprite.texture = render_recipe(
+			render_stack.item.name,
+			render_stack.modifiers,
+			render_stack.finishers,
+			render_stack.contents if stack.item.name != 'bowl' or not first_bowl else render_contents,
+		)
+		$Count.text = str(render_stack_count)
+		$Count.visible = render_stack_count > 1
+	for child in $Contents.get_children():
+		child.queue_free()
+	# For recipes that handle rendering their own contents
+	match stack.item.name:
+		'cookie_sheet', 'cupcake_pan', 'cake_pan':
+			if (
+				stack.contents.size() > 0
+				and not stack.contents[0].item.is_category(ItemInfo.Category.PRODUCT)
+			):
+				return
+	var filtered_contents := render_contents.filter(
+			func(s: ItemStack): return s != null
+	)
+	var contents_size := filtered_contents.size()
+	var cols := int(ceil(sqrt(contents_size)))
+	var index := 0
+	for contained in filtered_contents:
+		var cell = Vector2i(index % cols, floor(float(index) / cols))
+		index += 1
+		var node = make_node(contained)
+		$Contents.add_child(node)
+		node.transform = Transform3D(
+			Basis().scaled(Vector3.ONE * BASE_SCALE / cols),
+			(Vector3(-1, 0, -1) * BASE_SCALE / 2 \
+				if cols > 1 else Vector3.ZERO) + \
+			Vector3(cell.x, 0, cell.y) * BASE_SCALE / max(cols - 1, 1),
+		)
 
 
 static var _old_texture: DrawableTexture2D = null
