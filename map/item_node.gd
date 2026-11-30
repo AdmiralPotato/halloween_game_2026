@@ -104,7 +104,7 @@ func update_stack_rendering():
 					render_stack_count += substack.count
 				else:
 					remaining_contents.append(substack)
-			if stack.item.name == 'bowl':
+			if stack.item.name == 'bowl' and first_bowl:
 				render_stack = first_bowl
 			render_contents = remaining_contents
 		$Sprite.texture = render_recipe(
