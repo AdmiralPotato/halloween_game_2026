@@ -606,25 +606,22 @@ initial_stack = SubResource("Resource_61qub")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 0.5)
 stack = SubResource("Resource_rt6km")
 
-[node name="Furni7_0" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="38" unique_id=1610312325 instance=ExtResource("29_13rp4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0.5)
-
-[node name="Furni4_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="39" unique_id=451696773 instance=ExtResource("3_btyf6")]
+[node name="Furni4_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="38" unique_id=451696773 instance=ExtResource("3_btyf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 5.5)
 stack = SubResource("Resource_vx881")
 
-[node name="Furni5_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="40" unique_id=520532962 instance=ExtResource("3_btyf6")]
+[node name="Furni5_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="39" unique_id=520532962 instance=ExtResource("3_btyf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 5.5)
 stack = SubResource("Resource_0oq58")
 
-[node name="Furni6_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="41" unique_id=420408634 instance=ExtResource("3_btyf6")]
+[node name="Furni6_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="40" unique_id=420408634 instance=ExtResource("3_btyf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 5.5)
 stack = SubResource("Resource_yyr8d")
 
-[node name="Furni7_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="42" unique_id=2014138953 instance=ExtResource("33_3fvnp")]
+[node name="Furni7_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="41" unique_id=2014138953 instance=ExtResource("33_3fvnp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 4.5)
 
-[node name="Furni9_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="43" unique_id=1614865178 instance=ExtResource("13_thvsr")]
+[node name="Furni9_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="42" unique_id=1614865178 instance=ExtResource("13_thvsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 5.5)
 
 [node name="Player" parent="." index="3" unique_id=1707035649]

@@ -11,5 +11,6 @@ categories = Array[int]([8, 6])
 cost_tier = 1
 groups = PackedStringArray()
 sort = 999
-allowed_contents = PackedStringArray()
+allowed_contents = PackedStringArray("BASE", "MODIFIER", "frosting", "cookie_dough", "cake_batter")
+any_contents = false
 allowed_containers = PackedStringArray()

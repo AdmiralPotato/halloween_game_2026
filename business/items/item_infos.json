@@ -58,7 +58,7 @@
 		"human_name": "chocolate bar",
 		"sort": 180,
 		"storage_type": "CRATE",
-		"categories": ["SHOP", "BASE"],
+		"categories": ["SHOP"],
 		"buy_price": 2,
 		"max_stack_size": 12,
 		"attributes": {
@@ -69,7 +69,7 @@
 		"human_name": "white chocolate bar",
 		"sort": 181,
 		"storage_type": "CRATE",
-		"categories": ["SHOP", "BASE"],
+		"categories": ["SHOP"],
 		"buy_price": 3,
 		"max_stack_size": 12,
 		"attributes": {
@@ -80,7 +80,7 @@
 		"human_name": "dark chocolate bar",
 		"sort": 182,
 		"storage_type": "CRATE",
-		"categories": ["SHOP", "BASE"],
+		"categories": ["SHOP"],
 		"buy_price": 3,
 		"max_stack_size": 12,
 		"attributes": {
@@ -246,10 +246,7 @@
 		"human_name": "pale liner",
 		"sort": 400,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -258,10 +255,7 @@
 		"human_name": "lavender liner",
 		"sort": 401,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -270,10 +264,7 @@
 		"human_name": "baby_blue liner",
 		"sort": 402,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -282,10 +273,7 @@
 		"human_name": "sky_blue liner",
 		"sort": 403,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -294,10 +282,7 @@
 		"human_name": "sage liner",
 		"sort": 404,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -306,10 +291,7 @@
 		"human_name": "lemongrass liner",
 		"sort": 405,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -318,10 +300,7 @@
 		"human_name": "buttercup liner",
 		"sort": 406,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -330,10 +309,7 @@
 		"human_name": "tangerine liner",
 		"sort": 407,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -342,10 +318,7 @@
 		"human_name": "salmon liner",
 		"sort": 408,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -354,10 +327,7 @@
 		"human_name": "blush liner",
 		"sort": 409,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -366,10 +336,7 @@
 		"human_name": "brown liner",
 		"sort": 410,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -378,10 +345,7 @@
 		"human_name": "metal liner",
 		"sort": 411,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -390,10 +354,7 @@
 		"human_name": "party liner",
 		"sort": 412,
 		"storage_type": "JAR",
-		"categories": [
-			"MODIFIER",
-			"CUPCAKE_LINER"
-		],
+		"categories": ["CUPCAKE_LINER"],
 		"buy_price": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
@@ -542,7 +503,7 @@
 	},
 	"chocolate_chips": {
 		"human_name": "chocolate chips",
-		"sort": 380,
+		"sort": 381,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
 		"buy_price": 3,
@@ -551,7 +512,7 @@
 	},
 	"white_chocolate_chips": {
 		"human_name": "white chocolate chips",
-		"sort": 381,
+		"sort": 380,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
 		"buy_price": 3,
@@ -625,7 +586,7 @@
 		"human_name": "cookie dough",
 		"sort": 800,
 		"storage_type": "FRIDGE",
-		"categories": ["SHOP", "BASE"],
+		"categories": ["SHOP", "BASE", "GOOP"],
 		"buy_price": 2,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
@@ -634,7 +595,7 @@
 		"human_name": "cake batter",
 		"sort": 801,
 		"storage_type": "FRIDGE",
-		"categories": ["SHOP", "BASE"],
+		"categories": ["SHOP", "BASE", "GOOP"],
 		"buy_price": 2,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
@@ -680,6 +641,13 @@
 		"sort": 999,
 		"storage_type": "CRATE",
 		"categories": ["SHOP", "CONTAINER"],
+		"allowed_contents": [
+			"BASE",
+			"MODIFIER",
+			"frosting",
+			"cookie_dough",
+			"cake_batter"
+		],
 		"buy_price": 1,
 		"max_stack_size": 1,
 		"attributes": {}

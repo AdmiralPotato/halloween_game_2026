@@ -20,6 +20,7 @@ enum Category {
 	CONTAINER,
 	CUPCAKE_LINER,
 	SHOP,
+	GOOP,
 }
 
 enum Attribute {
@@ -172,7 +173,14 @@ func is_category(cat: Category) -> bool:
 	return cat in categories
 
 func matches_spec(spec: String) -> bool:
-	return name == spec or spec in groups
+	return (
+		name == spec
+		or spec in groups
+		or (
+			spec in Category
+			and Category[spec] in categories
+		)
+	)
 
 func matches_any_spec(specs: PackedStringArray) -> bool:
 	for spec in specs:
