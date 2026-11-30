@@ -23,7 +23,7 @@ func _ready():
 	request_debug_info.connect(register_debug_info)
 
 func register_debug_info(_dp: DebugPanel):
-	DebugPanel.monitor("gold", self, &"gold", 30)
+	DebugPanel.monitor("gold", Global.state, &"gold", 30)
 
 func are_other_dialogs_open(current_dialog: Node) -> bool:
 	for dialog in get_tree().get_nodes_in_group("dialogs"):

@@ -1,7 +1,7 @@
 class_name DebugPanel extends Control
 
 class Monitored:
-	var node: Node;
+	var node: Object;
 	var property: StringName;
 	var label_string: StringName;
 	var label_node: Label;
@@ -61,7 +61,7 @@ func _process(_delta) -> void:
 			monitored_properties.erase(label)
 			labels_in_order.erase(label)
 
-static func monitor(label: StringName, node: Node, property: StringName, interval: int = 1):
+static func monitor(label: StringName, node: Object, property: StringName, interval: int = 1):
 	if interval < 1: interval = 1
 	var monitored: Monitored = monitored_properties.get(label)
 	if !monitored:
