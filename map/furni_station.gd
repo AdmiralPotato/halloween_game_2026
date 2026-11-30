@@ -60,6 +60,8 @@ func interact(player: Player):
 	if not try_craft():
 		if (
 				player.held_object is ItemNode
+				and item
+				and item.stack
 				and player.held_object.stack.item.is_category(ItemInfo.Category.CONTAINER)
 				and player.held_object.stack.item.can_contain(item.stack.item)
 				and not was_just_placed
