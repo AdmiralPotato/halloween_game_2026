@@ -66,6 +66,18 @@ func provide_item() -> ItemNode:
 func query_item() -> ItemNode:
 	return $StaticBody3D/ItemNode
 
+func auto_put(item: ItemNode) -> bool:
+	if stack.is_stackable(item.stack):
+		item.finished_animating.emit.call_deferred()  # need this here to tell things to advance
+		item.queue_free()
+		return true
+	return false
+
+func auto_take() -> Array[ItemNode]:
+	var node := ItemNode.make_node(stack)
+	node.last_global_transform = $StaticBody3D/ItemNode.global_transform
+	return [node]
+
 func interact(player: Node):
 	var ply: Player = player
 	if (

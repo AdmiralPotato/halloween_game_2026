@@ -13,7 +13,6 @@ location = 4
 anim_node = NodePath("StaticBody3D/CollisionShape3D/frostingStation/AnimationPlayer")
 anim_idle = "furni_frosting_station_idle"
 anim_work = "furni_frosting_station_activate"
-initial_stack = false
 current_scene = "uid://dfjdkdlvlfocq"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1407366706]

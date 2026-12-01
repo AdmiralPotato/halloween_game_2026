@@ -17,19 +17,19 @@ func can_take() -> bool:
 ## If this returns a Dictionary with {returned_node: FurniNode}, the swap itself is aborted.
 ## In theory, you can then do whatever you'd like with the given furni, which is probably in a
 ## player hand.
-func swap(other: FurniNode) -> Dictionary:
+func swap(_other: FurniNode) -> Dictionary:
 	return {}
 
 ## Called when you have been placed on a tile. Also called when you enter the
 ## scene, if you *are* in place on a Tilemap.
-func unpack():
+func unpack(_xy: Vector2i):
 	$StaticBody3D/CollisionShape3D.disabled = false
 
 
 ## Called when you are taken away from a tile, back into someone's hand. Also
 ## called when you enter the scene, if you *aren't* in place on a Tilemap.
 
-func pack():
+func pack(_xy: Vector2i):
 	$StaticBody3D/CollisionShape3D.disabled = true
 
 
@@ -51,13 +51,40 @@ func accept_item(item: ItemNode) -> ItemNode:
 	return item
 
 
+## Called by automation to check if an item can be taken from this; it should
+## return either an empty array (nothing to take) or a one-element array of
+## ItemNode which will likely be reparented. If this returns empty, automation
+## won't poll this again until auto_take_ready is emitted.
+func auto_take() -> Array[ItemNode]:
+	return []
+
+## Emit this when the state changes such that auto_take may begin succeeding.
+signal auto_take_ready
+
+
+## Called by automation to check if an item can be put into this; it should
+## return true if the item was successfully placed (and ownership should be
+## transferred). On false, the item should not change ownership, and automation
+## won't poll this again until auto_put_ready is emitted.
+func auto_put(item: ItemNode) -> bool:
+	return false
+
+## Emit this when the state changes such that auto_put may begin succeeding.
+signal auto_put_ready
+
+
 ## Called when the player interacts with this tile.
 func interact(_player: Player):
 	pass
 
 
+## Called by the tilemap when any adjacent tile is changed.
+func neighbor_changed(xy: Vector2i, old: FurniNode, new: FurniNode):
+	pass
+
+
 func _ready():
 	if get_parent() is Tilemap:
-		unpack()
+		unpack((get_parent() as Tilemap).to_tile_point(global_position))
 	else:
-		pack()
+		pack((get_parent() as Tilemap).to_tile_point(global_position))

@@ -74,6 +74,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		hide_shop()
 
 
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_PAUSED, NOTIFICATION_UNPAUSED:
+			$PauseMenu.visible = get_tree().paused
+
+
 func build_storefront():
 	for x in range(number_of_tiles.x):
 		for y in range(number_of_tiles.y - 5, number_of_tiles.y):
@@ -168,7 +174,7 @@ func _on_shop_purchase_furni(furni: FurniInfo) -> void:
 	Global.state.gold -= furni.cost
 	$GoldOverlay.flash(Color.WHITE)
 	var node: FurniNode = furni.scene.instantiate()
-	node.pack()
+	node.pack(Vector2i.ZERO)
 	node.transform = node.transform.scaled($Player.SMOL_FURNI)
 	$Player.held_object = node
 	hide_shop()
@@ -183,7 +189,7 @@ func _on_shop_purchase_item(item: ItemInfo) -> void:
 	Global.state.gold -= item.actual_cost
 	var furni: FurniStorage = FURNI_STORAGE.instantiate()
 	furni.stack = ItemStack.new(item, item.buy_count)
-	furni.pack()
+	furni.pack(Vector2i.ZERO)
 	furni.transform = furni.transform.scaled($Player.SMOL_FURNI)
 	$Player.held_object = furni
 	hide_shop()

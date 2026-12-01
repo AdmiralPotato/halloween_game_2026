@@ -39,6 +39,8 @@ func update_node():
 
 
 func accept_item(item: ItemNode) -> ItemNode:
+	auto_put_ready.emit()
+	auto_take_ready.emit()
 	if not stack:
 		stack = item.stack  # this sets up $ItemNode to be in tree
 		var initial_transform := ($ItemNode as ItemNode).transform
@@ -62,6 +64,7 @@ func accept_item(item: ItemNode) -> ItemNode:
 
 
 func provide_item() -> ItemNode:
+	auto_put_ready.emit()
 	if stack and stack.count >= 1:
 		var result := stack.split(1)
 		stack = result[0]
@@ -79,7 +82,36 @@ func query_item() -> ItemNode:
 	return null
 
 
+func auto_put(item: ItemNode) -> bool:
+	if not stack:
+		stack = item.stack
+		item.finished_animating.emit.call_deferred()
+		return true
+	else:
+		if stack.is_stackable(item.stack):
+			# check this manually because we ignore count limits .accept would impose
+			stack.count += item.stack.count
+			stack.emit_changed()
+			item.finished_animating.emit.call_deferred()  # advance state even though we don't steal this node
+			item.queue_free()
+			return true
+		return false
+
+func auto_take() -> Array[ItemNode]:
+	if not stack:
+		return []
+	var result := stack.split(1)
+	stack = result[0]
+	if result[1]:
+		var node := ItemNode.make_node(result[1])
+		node.last_global_transform = $ItemNode.global_transform
+		return [node]
+	return []
+
+
 func interact(player: Player):
+	auto_put_ready.emit()
+	auto_take_ready.emit()
 	if stack:
 		if not player.held_object:
 			if stack.count > 1:

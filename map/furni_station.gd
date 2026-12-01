@@ -13,6 +13,10 @@ var eventual_modifiers: Array[ItemStack] = []
 var stored_ingredients: ItemNode = null
 var stored_stack: ItemStack = null
 var recipe_name: String = ""
+var result_ready := false:
+	set(rr):
+		result_ready = rr
+		auto_take_ready.emit()
 @onready var recipe_timer: Timer = $RecipeTimer
 @onready var status_indicator: HGStatusIndicator = $StatusIndicator
 
@@ -35,6 +39,11 @@ func set_save_state(save: Dictionary) -> void:
 		eventual_result = ItemStack.from_save_state(save.result)
 		recipe_timer.start(save.time_left)
 		status_indicator.start()
+
+
+func set_item(it: ItemNode):
+	super(it)
+	result_ready = false  # don't allow taking if someone/thing already interacted
 
 
 func interact(player: Player):
@@ -124,6 +133,37 @@ func try_craft() -> bool:
 	return false
 
 
+func auto_put(item: ItemNode) -> bool:
+	if not recipe_timer.is_stopped():
+		# If we're crafting, don't allow puts
+		return false
+	if not self.item:
+		self.item = item
+		try_craft()
+		return true
+	else:
+		var result := self.item.stack.accept(item.stack)
+		item.stack = result.rest
+		if result.success:
+			if item.stack:
+				item.stack.emit_changed()
+			self.item.stack.emit_changed()
+			item.finished_animating.emit.call_deferred()
+			try_craft()
+		return result.success
+
+
+func auto_take() -> Array[ItemNode]:
+	if result_ready:
+		item.store_global_transform()
+		var result := [item]
+		item = null
+		result_ready = false
+		auto_put_ready.emit()
+		return result
+	return []
+
+
 func update_animation():
 	if anim_node:
 		if recipe_timer.is_stopped():
@@ -167,3 +207,4 @@ func _on_recipe_timeout():
 	var counter_stack := ItemStack.new(counter_item, 1)
 	counter_stack.modifiers = eventual_modifiers
 	Global.state.inc_counter(&"recipes_used", counter_stack)
+	result_ready = true

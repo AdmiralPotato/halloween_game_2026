@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://inkjt15gkdqm"]
+
+[ext_resource type="Script" uid="uid://dibdx2oag71qv" path="res://map/furni_mover.gd" id="1_jniks"]
+[ext_resource type="PackedScene" uid="uid://csy7mfigk0moe" path="res://assets/furni_mover_0.glb" id="1_s3jm8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a28pv"]
+size = Vector3(1, 0.8, 1)
+
+[node name="FurniMover" type="Node3D" unique_id=1649434309]
+script = ExtResource("1_jniks")
+current_scene = "uid://inkjt15gkdqm"
+metadata/_custom_type_script = "uid://dibdx2oag71qv"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1349685144]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=260353237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40000007, 0)
+shape = SubResource("BoxShape3D_a28pv")
+
+[node name="mover" parent="StaticBody3D" unique_id=1179787873 instance=ExtResource("1_s3jm8")]
+
+[node name="Item" type="Marker3D" parent="." unique_id=857817598]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

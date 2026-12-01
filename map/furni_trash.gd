@@ -29,3 +29,4 @@ func animate_remove(_item: BaseMapNode):
 func do_remove(it: BaseMapNode):
 	if it.get_parent() == $Item:
 		it.queue_free()
+		auto_put_ready.emit()

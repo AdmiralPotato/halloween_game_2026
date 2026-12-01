@@ -1,201 +1,203 @@
 [gd_resource type="Resource" script_class="Registry" format=3 uid="uid://28e2xqv5pbmq"]
 
-[ext_resource type="Script" uid="uid://cg3yvhquhplvs" path="res://model/furni_info.gd" id="1_1xkvs"]
-[ext_resource type="Resource" uid="uid://bnfea53gs6um8" path="res://model/data/furni/storage.tres" id="2_1brsl"]
-[ext_resource type="Resource" uid="uid://s4s43334u7rq" path="res://model/data/furni/countertop.tres" id="3_g8ata"]
-[ext_resource type="Resource" uid="uid://8d4403avhj2f" path="res://model/data/furni/cupcake_liner.tres" id="4_ovruv"]
-[ext_resource type="Resource" uid="uid://c6pa6pnpox8vy" path="res://model/data/furni/cuttingboard.tres" id="5_7e3lv"]
-[ext_resource type="Resource" uid="uid://dsln4ddl6vb7y" path="res://model/data/furni/fridge.tres" id="6_bgkil"]
-[ext_resource type="Resource" uid="uid://8khahfrnja8" path="res://model/data/furni/mixer.tres" id="7_l3cr5"]
-[ext_resource type="Resource" uid="uid://c0lkot6fr7sb6" path="res://model/data/furni/oven.tres" id="8_3skj8"]
-[ext_resource type="Resource" uid="uid://dsgy270m58lir" path="res://model/data/furni/piping.tres" id="9_xm3g8"]
-[ext_resource type="Resource" uid="uid://dsgjn1cb2618l" path="res://model/data/furni/trash.tres" id="10_mtnqd"]
-[ext_resource type="Script" uid="uid://2hntn2isrv74" path="res://model/item_info.gd" id="11_kda5b"]
-[ext_resource type="Resource" uid="uid://ddmmcej5lm5pc" path="res://model/data/items/flour.tres" id="12_grlub"]
-[ext_resource type="Resource" uid="uid://cj287n17bxna2" path="res://model/data/items/sugar.tres" id="13_w1rt5"]
-[ext_resource type="Resource" uid="uid://sp4b1un2g2p5" path="res://model/data/items/egg.tres" id="14_j6lnc"]
-[ext_resource type="Resource" uid="uid://bn38o2gqxu8lw" path="res://model/data/items/cream.tres" id="15_x3kw2"]
-[ext_resource type="Resource" uid="uid://c8fiofnojserl" path="res://model/data/items/cocoa_powder.tres" id="16_m877a"]
-[ext_resource type="Resource" uid="uid://cwvimk8q06x3u" path="res://model/data/items/chocolate_bar.tres" id="17_mim2x"]
-[ext_resource type="Resource" uid="uid://bgdy4shh6webf" path="res://model/data/items/white_chocolate_bar.tres" id="18_gy3pu"]
-[ext_resource type="Resource" uid="uid://dsho81wsqo1gi" path="res://model/data/items/dark_chocolate_bar.tres" id="19_ysfuu"]
-[ext_resource type="Resource" uid="uid://2x1mwsk5krkr" path="res://model/data/items/cherry_flavoring.tres" id="20_s3rp7"]
-[ext_resource type="Resource" uid="uid://gl0ecxa5jnvh" path="res://model/data/items/raspberry_flavoring.tres" id="21_frbe2"]
-[ext_resource type="Resource" uid="uid://cx0xrjcl15hnq" path="res://model/data/items/strawberry_flavoring.tres" id="22_vq12q"]
-[ext_resource type="Resource" uid="uid://coovqsg3sc4j7" path="res://model/data/items/orange_flavoring.tres" id="23_85tsb"]
-[ext_resource type="Resource" uid="uid://bpn8qjrlgj7bd" path="res://model/data/items/almond_flavoring.tres" id="24_adgfe"]
-[ext_resource type="Resource" uid="uid://nx01rk03iawk" path="res://model/data/items/caramel_flavoring.tres" id="25_116ns"]
-[ext_resource type="Resource" uid="uid://dkufy8htdlc00" path="res://model/data/items/lemon_flavoring.tres" id="26_rrm56"]
-[ext_resource type="Resource" uid="uid://c21pmt4yfpddq" path="res://model/data/items/lime_flavoring.tres" id="27_a0nsy"]
-[ext_resource type="Resource" uid="uid://cqkl4jri82v6d" path="res://model/data/items/mint_flavoring.tres" id="28_l4x8c"]
-[ext_resource type="Resource" uid="uid://0xne0k7mcykn" path="res://model/data/items/blueberry_flavoring.tres" id="29_v8wai"]
-[ext_resource type="Resource" uid="uid://bv8nixos7brsv" path="res://model/data/items/ube_flavoring.tres" id="30_17ko2"]
-[ext_resource type="Resource" uid="uid://b5t8pb2ctkpkk" path="res://model/data/items/grape_flavoring.tres" id="31_u703j"]
-[ext_resource type="Resource" uid="uid://j1yrwjd8eats" path="res://model/data/items/pale_liner.tres" id="32_li5c6"]
-[ext_resource type="Resource" uid="uid://bxo0vrw454cbh" path="res://model/data/items/lavender_liner.tres" id="33_j1vm0"]
-[ext_resource type="Resource" uid="uid://c6atmsequ1gh" path="res://model/data/items/baby_blue_liner.tres" id="34_muy2m"]
-[ext_resource type="Resource" uid="uid://b4dyypqndr8n7" path="res://model/data/items/sky_blue_liner.tres" id="35_567p8"]
-[ext_resource type="Resource" uid="uid://sualqg1kcfsh" path="res://model/data/items/sage_liner.tres" id="36_bjaiv"]
-[ext_resource type="Resource" uid="uid://tghemqis580j" path="res://model/data/items/lemongrass_liner.tres" id="37_2bd78"]
-[ext_resource type="Resource" uid="uid://cyu8as1lpni7j" path="res://model/data/items/buttercup_liner.tres" id="38_4cp2b"]
-[ext_resource type="Resource" uid="uid://xdiefat8dsux" path="res://model/data/items/tangerine_liner.tres" id="39_e3biy"]
-[ext_resource type="Resource" uid="uid://c3nbeuctlw5yk" path="res://model/data/items/salmon_liner.tres" id="40_n0co0"]
-[ext_resource type="Resource" uid="uid://becbowxtmly0j" path="res://model/data/items/blush_liner.tres" id="41_rkj3d"]
-[ext_resource type="Resource" uid="uid://cyn3e6n5ky3xl" path="res://model/data/items/brown_liner.tres" id="42_ybj02"]
-[ext_resource type="Resource" uid="uid://41fcm1dssgcp" path="res://model/data/items/metal_liner.tres" id="43_yh1h7"]
-[ext_resource type="Resource" uid="uid://bppop8a4f3bv7" path="res://model/data/items/party_liner.tres" id="44_msa3i"]
-[ext_resource type="Resource" uid="uid://c8p0fkwhb6jme" path="res://model/data/items/blue_candied_flowers.tres" id="45_xcfqs"]
-[ext_resource type="Resource" uid="uid://b2smh57bfxkqm" path="res://model/data/items/red_candied_flowers.tres" id="46_oii22"]
-[ext_resource type="Resource" uid="uid://ceu1dixoeqkde" path="res://model/data/items/yellow_candied_flowers.tres" id="47_qrxrp"]
-[ext_resource type="Resource" uid="uid://d0usbrx3dsspv" path="res://model/data/items/white_candied_flowers.tres" id="48_7keyp"]
-[ext_resource type="Resource" uid="uid://dsnpdtwwag8by" path="res://model/data/items/chocolate_sprinkles.tres" id="49_vtyf6"]
-[ext_resource type="Resource" uid="uid://fnsrasjasn8e" path="res://model/data/items/white_sprinkles.tres" id="50_lqiu4"]
-[ext_resource type="Resource" uid="uid://boqigsr1kfgfe" path="res://model/data/items/ball_bearing_sprinkles.tres" id="51_5p0y7"]
-[ext_resource type="Resource" uid="uid://cpohusrgviils" path="res://model/data/items/rainbow_sprinkles.tres" id="52_mavrf"]
-[ext_resource type="Resource" uid="uid://bf5t4rvw72l23" path="res://model/data/items/hard_candy_bats.tres" id="53_u428c"]
-[ext_resource type="Resource" uid="uid://cronwfv33giic" path="res://model/data/items/hard_candy_ghosts.tres" id="54_mvpah"]
-[ext_resource type="Resource" uid="uid://g42qmivnd1a2" path="res://model/data/items/hard_candy_eyeballs.tres" id="55_8wjcf"]
-[ext_resource type="Resource" uid="uid://b52evep4tqcit" path="res://model/data/items/candy_corn.tres" id="56_chfc7"]
-[ext_resource type="Resource" uid="uid://di0d7103yc36q" path="res://model/data/items/chocolate_chips.tres" id="57_l2g4r"]
-[ext_resource type="Resource" uid="uid://c70lolhppxn6r" path="res://model/data/items/white_chocolate_chips.tres" id="58_7donw"]
-[ext_resource type="Resource" uid="uid://c30hr74cgq7rr" path="res://model/data/items/dark_chocolate_chips.tres" id="59_p8wib"]
-[ext_resource type="Resource" uid="uid://dtpa5786bonsp" path="res://model/data/items/frosting.tres" id="60_v4pux"]
-[ext_resource type="Resource" uid="uid://b30bda72nkj6t" path="res://model/data/items/piping_bag.tres" id="61_uwu7s"]
-[ext_resource type="Resource" uid="uid://dton6rj71b5u6" path="res://model/data/items/whipped_cream_piping_bag.tres" id="62_nqvr0"]
-[ext_resource type="Resource" uid="uid://drme21dey44pm" path="res://model/data/items/whipped_cream.tres" id="63_gliip"]
-[ext_resource type="Resource" uid="uid://copbnc600ypp3" path="res://model/data/items/pastry_cream.tres" id="64_3abv6"]
-[ext_resource type="Resource" uid="uid://c16v2fwi8uo88" path="res://model/data/items/pudding.tres" id="65_yijkw"]
-[ext_resource type="Resource" uid="uid://vmrcp80igtca" path="res://model/data/items/cookie_dough.tres" id="66_fk2pa"]
-[ext_resource type="Resource" uid="uid://v0pjmdco8t3r" path="res://model/data/items/cake_batter.tres" id="67_7gmkm"]
-[ext_resource type="Resource" uid="uid://cgsiu2wskomec" path="res://model/data/items/cookie.tres" id="68_vgrn2"]
-[ext_resource type="Resource" uid="uid://bhawkao2hm3rp" path="res://model/data/items/cupcake.tres" id="69_wupog"]
-[ext_resource type="Resource" uid="uid://by7lx0wufl7ui" path="res://model/data/items/cake.tres" id="70_t6o3w"]
-[ext_resource type="Resource" uid="uid://cbhkv0c47w56h" path="res://model/data/items/cake_slice.tres" id="71_7v6ns"]
-[ext_resource type="Resource" uid="uid://b34kf80gy2er3" path="res://model/data/items/bowl.tres" id="72_4af67"]
-[ext_resource type="Resource" uid="uid://clw8q5do17j51" path="res://model/data/items/cookie_sheet.tres" id="73_5r0qv"]
-[ext_resource type="Resource" uid="uid://cxch5ae70y1dy" path="res://model/data/items/cake_pan.tres" id="74_a7hnv"]
-[ext_resource type="Resource" uid="uid://j3eno1gvpglb" path="res://model/data/items/cupcake_pan.tres" id="75_5iikd"]
-[ext_resource type="Script" uid="uid://b5mlkyd7jcal7" path="res://model/recipe.gd" id="76_6ap16"]
-[ext_resource type="Resource" uid="uid://b51yuegjqhtrh" path="res://model/data/recipes/chocolate_chips.tres" id="77_o85is"]
-[ext_resource type="Resource" uid="uid://clwwyugodw8rg" path="res://model/data/recipes/white_chocolate_chips.tres" id="78_pk6e4"]
-[ext_resource type="Resource" uid="uid://be4mh5icaf7kk" path="res://model/data/recipes/dark_chocolate_chips.tres" id="79_8agwv"]
-[ext_resource type="Resource" uid="uid://bvpar5bdtvhrp" path="res://model/data/recipes/frosting.tres" id="80_5f1f0"]
-[ext_resource type="Resource" uid="uid://dfjq25k4ra7fx" path="res://model/data/recipes/frosting_remix.tres" id="81_g0ulb"]
-[ext_resource type="Resource" uid="uid://634m1jpufpx8" path="res://model/data/recipes/frosting_remix__single_.tres" id="82_1brsl"]
-[ext_resource type="Resource" uid="uid://by85indbkem40" path="res://model/data/recipes/piping_bag.tres" id="82_cppgf"]
-[ext_resource type="Resource" uid="uid://dmrql5h04h7s4" path="res://model/data/recipes/whipped_cream_piping_bag.tres" id="83_36pqy"]
-[ext_resource type="Resource" uid="uid://cj0rcmms8r54w" path="res://model/data/recipes/whipped_cream.tres" id="84_o37kl"]
-[ext_resource type="Resource" uid="uid://ctwsujsa7sw11" path="res://model/data/recipes/pastry_cream.tres" id="85_qhuve"]
-[ext_resource type="Resource" uid="uid://pptomi2erth2" path="res://model/data/recipes/pudding.tres" id="86_2t0ed"]
-[ext_resource type="Resource" uid="uid://cck62byf4r1xj" path="res://model/data/recipes/cookie_dough.tres" id="87_rdjtn"]
-[ext_resource type="Resource" uid="uid://cfscjphu6d0tk" path="res://model/data/recipes/cookie_dough_remix.tres" id="88_pijhy"]
-[ext_resource type="Resource" uid="uid://duf12rjgvr7mt" path="res://model/data/recipes/cake_batter.tres" id="89_wvpx1"]
-[ext_resource type="Resource" uid="uid://b6g7j76v56ayk" path="res://model/data/recipes/cake_batter_remix.tres" id="90_jlnxu"]
-[ext_resource type="Resource" uid="uid://61k151p35yto" path="res://model/data/recipes/cookie.tres" id="91_msou8"]
-[ext_resource type="Resource" uid="uid://b50n8higcvdyf" path="res://model/data/recipes/cupcake.tres" id="92_rd3hd"]
-[ext_resource type="Resource" uid="uid://cd0372c68gyfl" path="res://model/data/recipes/cake.tres" id="93_esf28"]
-[ext_resource type="Resource" uid="uid://b2v8tffij1nm2" path="res://model/data/recipes/cake_slice.tres" id="94_gwpyc"]
-[ext_resource type="Script" uid="uid://c2nruwp1oefq" path="res://model/registry.gd" id="95_m1k2e"]
+[ext_resource type="Script" uid="uid://cg3yvhquhplvs" path="res://model/furni_info.gd" id="1_g8ata"]
+[ext_resource type="Resource" uid="uid://bnfea53gs6um8" path="res://model/data/furni/storage.tres" id="2_ovruv"]
+[ext_resource type="Resource" uid="uid://s4s43334u7rq" path="res://model/data/furni/countertop.tres" id="3_7e3lv"]
+[ext_resource type="Resource" uid="uid://8d4403avhj2f" path="res://model/data/furni/cupcake_liner.tres" id="4_bgkil"]
+[ext_resource type="Resource" uid="uid://c6pa6pnpox8vy" path="res://model/data/furni/cuttingboard.tres" id="5_l3cr5"]
+[ext_resource type="Resource" uid="uid://dsln4ddl6vb7y" path="res://model/data/furni/fridge.tres" id="6_3skj8"]
+[ext_resource type="Resource" uid="uid://8khahfrnja8" path="res://model/data/furni/mixer.tres" id="7_xm3g8"]
+[ext_resource type="Resource" uid="uid://c0lkot6fr7sb6" path="res://model/data/furni/oven.tres" id="8_mtnqd"]
+[ext_resource type="Resource" uid="uid://dsgy270m58lir" path="res://model/data/furni/piping.tres" id="9_kda5b"]
+[ext_resource type="Resource" uid="uid://dsgjn1cb2618l" path="res://model/data/furni/trash.tres" id="10_grlub"]
+[ext_resource type="Resource" uid="uid://dgjxleo3p0cb5" path="res://model/data/furni/mover.tres" id="11_w1rt5"]
+[ext_resource type="Script" uid="uid://2hntn2isrv74" path="res://model/item_info.gd" id="12_j6lnc"]
+[ext_resource type="Resource" uid="uid://ddmmcej5lm5pc" path="res://model/data/items/flour.tres" id="13_x3kw2"]
+[ext_resource type="Resource" uid="uid://cj287n17bxna2" path="res://model/data/items/sugar.tres" id="14_m877a"]
+[ext_resource type="Resource" uid="uid://sp4b1un2g2p5" path="res://model/data/items/egg.tres" id="15_mim2x"]
+[ext_resource type="Resource" uid="uid://bn38o2gqxu8lw" path="res://model/data/items/cream.tres" id="16_gy3pu"]
+[ext_resource type="Resource" uid="uid://c8fiofnojserl" path="res://model/data/items/cocoa_powder.tres" id="17_ysfuu"]
+[ext_resource type="Resource" uid="uid://cwvimk8q06x3u" path="res://model/data/items/chocolate_bar.tres" id="18_s3rp7"]
+[ext_resource type="Resource" uid="uid://bgdy4shh6webf" path="res://model/data/items/white_chocolate_bar.tres" id="19_frbe2"]
+[ext_resource type="Resource" uid="uid://dsho81wsqo1gi" path="res://model/data/items/dark_chocolate_bar.tres" id="20_vq12q"]
+[ext_resource type="Resource" uid="uid://2x1mwsk5krkr" path="res://model/data/items/cherry_flavoring.tres" id="21_85tsb"]
+[ext_resource type="Resource" uid="uid://gl0ecxa5jnvh" path="res://model/data/items/raspberry_flavoring.tres" id="22_adgfe"]
+[ext_resource type="Resource" uid="uid://cx0xrjcl15hnq" path="res://model/data/items/strawberry_flavoring.tres" id="23_116ns"]
+[ext_resource type="Resource" uid="uid://coovqsg3sc4j7" path="res://model/data/items/orange_flavoring.tres" id="24_rrm56"]
+[ext_resource type="Resource" uid="uid://bpn8qjrlgj7bd" path="res://model/data/items/almond_flavoring.tres" id="25_a0nsy"]
+[ext_resource type="Resource" uid="uid://nx01rk03iawk" path="res://model/data/items/caramel_flavoring.tres" id="26_l4x8c"]
+[ext_resource type="Resource" uid="uid://dkufy8htdlc00" path="res://model/data/items/lemon_flavoring.tres" id="27_v8wai"]
+[ext_resource type="Resource" uid="uid://c21pmt4yfpddq" path="res://model/data/items/lime_flavoring.tres" id="28_17ko2"]
+[ext_resource type="Resource" uid="uid://cqkl4jri82v6d" path="res://model/data/items/mint_flavoring.tres" id="29_u703j"]
+[ext_resource type="Resource" uid="uid://0xne0k7mcykn" path="res://model/data/items/blueberry_flavoring.tres" id="30_li5c6"]
+[ext_resource type="Resource" uid="uid://bv8nixos7brsv" path="res://model/data/items/ube_flavoring.tres" id="31_j1vm0"]
+[ext_resource type="Resource" uid="uid://b5t8pb2ctkpkk" path="res://model/data/items/grape_flavoring.tres" id="32_muy2m"]
+[ext_resource type="Resource" uid="uid://j1yrwjd8eats" path="res://model/data/items/pale_liner.tres" id="33_567p8"]
+[ext_resource type="Resource" uid="uid://bxo0vrw454cbh" path="res://model/data/items/lavender_liner.tres" id="34_bjaiv"]
+[ext_resource type="Resource" uid="uid://c6atmsequ1gh" path="res://model/data/items/baby_blue_liner.tres" id="35_2bd78"]
+[ext_resource type="Resource" uid="uid://b4dyypqndr8n7" path="res://model/data/items/sky_blue_liner.tres" id="36_4cp2b"]
+[ext_resource type="Resource" uid="uid://sualqg1kcfsh" path="res://model/data/items/sage_liner.tres" id="37_e3biy"]
+[ext_resource type="Resource" uid="uid://tghemqis580j" path="res://model/data/items/lemongrass_liner.tres" id="38_n0co0"]
+[ext_resource type="Resource" uid="uid://cyu8as1lpni7j" path="res://model/data/items/buttercup_liner.tres" id="39_rkj3d"]
+[ext_resource type="Resource" uid="uid://xdiefat8dsux" path="res://model/data/items/tangerine_liner.tres" id="40_ybj02"]
+[ext_resource type="Resource" uid="uid://c3nbeuctlw5yk" path="res://model/data/items/salmon_liner.tres" id="41_yh1h7"]
+[ext_resource type="Resource" uid="uid://becbowxtmly0j" path="res://model/data/items/blush_liner.tres" id="42_msa3i"]
+[ext_resource type="Resource" uid="uid://cyn3e6n5ky3xl" path="res://model/data/items/brown_liner.tres" id="43_xcfqs"]
+[ext_resource type="Resource" uid="uid://41fcm1dssgcp" path="res://model/data/items/metal_liner.tres" id="44_oii22"]
+[ext_resource type="Resource" uid="uid://bppop8a4f3bv7" path="res://model/data/items/party_liner.tres" id="45_qrxrp"]
+[ext_resource type="Resource" uid="uid://c8p0fkwhb6jme" path="res://model/data/items/blue_candied_flowers.tres" id="46_7keyp"]
+[ext_resource type="Resource" uid="uid://b2smh57bfxkqm" path="res://model/data/items/red_candied_flowers.tres" id="47_vtyf6"]
+[ext_resource type="Resource" uid="uid://ceu1dixoeqkde" path="res://model/data/items/yellow_candied_flowers.tres" id="48_lqiu4"]
+[ext_resource type="Resource" uid="uid://d0usbrx3dsspv" path="res://model/data/items/white_candied_flowers.tres" id="49_5p0y7"]
+[ext_resource type="Resource" uid="uid://dsnpdtwwag8by" path="res://model/data/items/chocolate_sprinkles.tres" id="50_mavrf"]
+[ext_resource type="Resource" uid="uid://fnsrasjasn8e" path="res://model/data/items/white_sprinkles.tres" id="51_u428c"]
+[ext_resource type="Resource" uid="uid://boqigsr1kfgfe" path="res://model/data/items/ball_bearing_sprinkles.tres" id="52_mvpah"]
+[ext_resource type="Resource" uid="uid://cpohusrgviils" path="res://model/data/items/rainbow_sprinkles.tres" id="53_8wjcf"]
+[ext_resource type="Resource" uid="uid://bf5t4rvw72l23" path="res://model/data/items/hard_candy_bats.tres" id="54_chfc7"]
+[ext_resource type="Resource" uid="uid://cronwfv33giic" path="res://model/data/items/hard_candy_ghosts.tres" id="55_l2g4r"]
+[ext_resource type="Resource" uid="uid://g42qmivnd1a2" path="res://model/data/items/hard_candy_eyeballs.tres" id="56_7donw"]
+[ext_resource type="Resource" uid="uid://b52evep4tqcit" path="res://model/data/items/candy_corn.tres" id="57_p8wib"]
+[ext_resource type="Resource" uid="uid://di0d7103yc36q" path="res://model/data/items/chocolate_chips.tres" id="58_v4pux"]
+[ext_resource type="Resource" uid="uid://c70lolhppxn6r" path="res://model/data/items/white_chocolate_chips.tres" id="59_uwu7s"]
+[ext_resource type="Resource" uid="uid://c30hr74cgq7rr" path="res://model/data/items/dark_chocolate_chips.tres" id="60_nqvr0"]
+[ext_resource type="Resource" uid="uid://dtpa5786bonsp" path="res://model/data/items/frosting.tres" id="61_gliip"]
+[ext_resource type="Resource" uid="uid://b30bda72nkj6t" path="res://model/data/items/piping_bag.tres" id="62_3abv6"]
+[ext_resource type="Resource" uid="uid://dton6rj71b5u6" path="res://model/data/items/whipped_cream_piping_bag.tres" id="63_yijkw"]
+[ext_resource type="Resource" uid="uid://drme21dey44pm" path="res://model/data/items/whipped_cream.tres" id="64_fk2pa"]
+[ext_resource type="Resource" uid="uid://copbnc600ypp3" path="res://model/data/items/pastry_cream.tres" id="65_7gmkm"]
+[ext_resource type="Resource" uid="uid://c16v2fwi8uo88" path="res://model/data/items/pudding.tres" id="66_vgrn2"]
+[ext_resource type="Resource" uid="uid://vmrcp80igtca" path="res://model/data/items/cookie_dough.tres" id="67_wupog"]
+[ext_resource type="Resource" uid="uid://v0pjmdco8t3r" path="res://model/data/items/cake_batter.tres" id="68_t6o3w"]
+[ext_resource type="Resource" uid="uid://cgsiu2wskomec" path="res://model/data/items/cookie.tres" id="69_7v6ns"]
+[ext_resource type="Resource" uid="uid://bhawkao2hm3rp" path="res://model/data/items/cupcake.tres" id="70_4af67"]
+[ext_resource type="Resource" uid="uid://by7lx0wufl7ui" path="res://model/data/items/cake.tres" id="71_5r0qv"]
+[ext_resource type="Resource" uid="uid://cbhkv0c47w56h" path="res://model/data/items/cake_slice.tres" id="72_a7hnv"]
+[ext_resource type="Resource" uid="uid://b34kf80gy2er3" path="res://model/data/items/bowl.tres" id="73_5iikd"]
+[ext_resource type="Resource" uid="uid://clw8q5do17j51" path="res://model/data/items/cookie_sheet.tres" id="74_6ap16"]
+[ext_resource type="Resource" uid="uid://cxch5ae70y1dy" path="res://model/data/items/cake_pan.tres" id="75_o85is"]
+[ext_resource type="Resource" uid="uid://j3eno1gvpglb" path="res://model/data/items/cupcake_pan.tres" id="76_pk6e4"]
+[ext_resource type="Script" uid="uid://b5mlkyd7jcal7" path="res://model/recipe.gd" id="77_8agwv"]
+[ext_resource type="Resource" uid="uid://b51yuegjqhtrh" path="res://model/data/recipes/chocolate_chips.tres" id="78_5f1f0"]
+[ext_resource type="Resource" uid="uid://clwwyugodw8rg" path="res://model/data/recipes/white_chocolate_chips.tres" id="79_g0ulb"]
+[ext_resource type="Resource" uid="uid://be4mh5icaf7kk" path="res://model/data/recipes/dark_chocolate_chips.tres" id="80_cppgf"]
+[ext_resource type="Resource" uid="uid://bvpar5bdtvhrp" path="res://model/data/recipes/frosting.tres" id="81_36pqy"]
+[ext_resource type="Resource" uid="uid://dfjq25k4ra7fx" path="res://model/data/recipes/frosting_remix.tres" id="82_o37kl"]
+[ext_resource type="Resource" uid="uid://634m1jpufpx8" path="res://model/data/recipes/frosting_remix__single_.tres" id="83_qhuve"]
+[ext_resource type="Resource" uid="uid://by85indbkem40" path="res://model/data/recipes/piping_bag.tres" id="84_2t0ed"]
+[ext_resource type="Resource" uid="uid://dmrql5h04h7s4" path="res://model/data/recipes/whipped_cream_piping_bag.tres" id="85_rdjtn"]
+[ext_resource type="Resource" uid="uid://cj0rcmms8r54w" path="res://model/data/recipes/whipped_cream.tres" id="86_pijhy"]
+[ext_resource type="Resource" uid="uid://ctwsujsa7sw11" path="res://model/data/recipes/pastry_cream.tres" id="87_wvpx1"]
+[ext_resource type="Resource" uid="uid://pptomi2erth2" path="res://model/data/recipes/pudding.tres" id="88_jlnxu"]
+[ext_resource type="Resource" uid="uid://cck62byf4r1xj" path="res://model/data/recipes/cookie_dough.tres" id="89_msou8"]
+[ext_resource type="Resource" uid="uid://cfscjphu6d0tk" path="res://model/data/recipes/cookie_dough_remix.tres" id="90_rd3hd"]
+[ext_resource type="Resource" uid="uid://duf12rjgvr7mt" path="res://model/data/recipes/cake_batter.tres" id="91_esf28"]
+[ext_resource type="Resource" uid="uid://b6g7j76v56ayk" path="res://model/data/recipes/cake_batter_remix.tres" id="92_gwpyc"]
+[ext_resource type="Resource" uid="uid://61k151p35yto" path="res://model/data/recipes/cookie.tres" id="93_m1k2e"]
+[ext_resource type="Resource" uid="uid://b50n8higcvdyf" path="res://model/data/recipes/cupcake.tres" id="94_lotwb"]
+[ext_resource type="Resource" uid="uid://cd0372c68gyfl" path="res://model/data/recipes/cake.tres" id="95_rbrwm"]
+[ext_resource type="Resource" uid="uid://b2v8tffij1nm2" path="res://model/data/recipes/cake_slice.tres" id="96_3t6t4"]
+[ext_resource type="Script" uid="uid://c2nruwp1oefq" path="res://model/registry.gd" id="97_t2xwr"]
 
 [resource]
-script = ExtResource("95_m1k2e")
-items = Dictionary[String, ExtResource("11_kda5b")]({
-"almond_flavoring": ExtResource("24_adgfe"),
-"baby_blue_liner": ExtResource("34_muy2m"),
-"ball_bearing_sprinkles": ExtResource("51_5p0y7"),
-"blue_candied_flowers": ExtResource("45_xcfqs"),
-"blueberry_flavoring": ExtResource("29_v8wai"),
-"blush_liner": ExtResource("41_rkj3d"),
-"bowl": ExtResource("72_4af67"),
-"brown_liner": ExtResource("42_ybj02"),
-"buttercup_liner": ExtResource("38_4cp2b"),
-"cake": ExtResource("70_t6o3w"),
-"cake_batter": ExtResource("67_7gmkm"),
-"cake_pan": ExtResource("74_a7hnv"),
-"cake_slice": ExtResource("71_7v6ns"),
-"candy_corn": ExtResource("56_chfc7"),
-"caramel_flavoring": ExtResource("25_116ns"),
-"cherry_flavoring": ExtResource("20_s3rp7"),
-"chocolate_bar": ExtResource("17_mim2x"),
-"chocolate_chips": ExtResource("57_l2g4r"),
-"chocolate_sprinkles": ExtResource("49_vtyf6"),
-"cocoa_powder": ExtResource("16_m877a"),
-"cookie": ExtResource("68_vgrn2"),
-"cookie_dough": ExtResource("66_fk2pa"),
-"cookie_sheet": ExtResource("73_5r0qv"),
-"cream": ExtResource("15_x3kw2"),
-"cupcake": ExtResource("69_wupog"),
-"cupcake_pan": ExtResource("75_5iikd"),
-"dark_chocolate_bar": ExtResource("19_ysfuu"),
-"dark_chocolate_chips": ExtResource("59_p8wib"),
-"egg": ExtResource("14_j6lnc"),
-"flour": ExtResource("12_grlub"),
-"frosting": ExtResource("60_v4pux"),
-"grape_flavoring": ExtResource("31_u703j"),
-"hard_candy_bats": ExtResource("53_u428c"),
-"hard_candy_eyeballs": ExtResource("55_8wjcf"),
-"hard_candy_ghosts": ExtResource("54_mvpah"),
-"lavender_liner": ExtResource("33_j1vm0"),
-"lemon_flavoring": ExtResource("26_rrm56"),
-"lemongrass_liner": ExtResource("37_2bd78"),
-"lime_flavoring": ExtResource("27_a0nsy"),
-"metal_liner": ExtResource("43_yh1h7"),
-"mint_flavoring": ExtResource("28_l4x8c"),
-"orange_flavoring": ExtResource("23_85tsb"),
-"pale_liner": ExtResource("32_li5c6"),
-"party_liner": ExtResource("44_msa3i"),
-"pastry_cream": ExtResource("64_3abv6"),
-"piping_bag": ExtResource("61_uwu7s"),
-"pudding": ExtResource("65_yijkw"),
-"rainbow_sprinkles": ExtResource("52_mavrf"),
-"raspberry_flavoring": ExtResource("21_frbe2"),
-"red_candied_flowers": ExtResource("46_oii22"),
-"sage_liner": ExtResource("36_bjaiv"),
-"salmon_liner": ExtResource("40_n0co0"),
-"sky_blue_liner": ExtResource("35_567p8"),
-"strawberry_flavoring": ExtResource("22_vq12q"),
-"sugar": ExtResource("13_w1rt5"),
-"tangerine_liner": ExtResource("39_e3biy"),
-"ube_flavoring": ExtResource("30_17ko2"),
-"whipped_cream": ExtResource("63_gliip"),
-"whipped_cream_piping_bag": ExtResource("62_nqvr0"),
-"white_candied_flowers": ExtResource("48_7keyp"),
-"white_chocolate_bar": ExtResource("18_gy3pu"),
-"white_chocolate_chips": ExtResource("58_7donw"),
-"white_sprinkles": ExtResource("50_lqiu4"),
-"yellow_candied_flowers": ExtResource("47_qrxrp")
+script = ExtResource("97_t2xwr")
+items = Dictionary[String, ExtResource("12_j6lnc")]({
+"almond_flavoring": ExtResource("25_a0nsy"),
+"baby_blue_liner": ExtResource("35_2bd78"),
+"ball_bearing_sprinkles": ExtResource("52_mvpah"),
+"blue_candied_flowers": ExtResource("46_7keyp"),
+"blueberry_flavoring": ExtResource("30_li5c6"),
+"blush_liner": ExtResource("42_msa3i"),
+"bowl": ExtResource("73_5iikd"),
+"brown_liner": ExtResource("43_xcfqs"),
+"buttercup_liner": ExtResource("39_rkj3d"),
+"cake": ExtResource("71_5r0qv"),
+"cake_batter": ExtResource("68_t6o3w"),
+"cake_pan": ExtResource("75_o85is"),
+"cake_slice": ExtResource("72_a7hnv"),
+"candy_corn": ExtResource("57_p8wib"),
+"caramel_flavoring": ExtResource("26_l4x8c"),
+"cherry_flavoring": ExtResource("21_85tsb"),
+"chocolate_bar": ExtResource("18_s3rp7"),
+"chocolate_chips": ExtResource("58_v4pux"),
+"chocolate_sprinkles": ExtResource("50_mavrf"),
+"cocoa_powder": ExtResource("17_ysfuu"),
+"cookie": ExtResource("69_7v6ns"),
+"cookie_dough": ExtResource("67_wupog"),
+"cookie_sheet": ExtResource("74_6ap16"),
+"cream": ExtResource("16_gy3pu"),
+"cupcake": ExtResource("70_4af67"),
+"cupcake_pan": ExtResource("76_pk6e4"),
+"dark_chocolate_bar": ExtResource("20_vq12q"),
+"dark_chocolate_chips": ExtResource("60_nqvr0"),
+"egg": ExtResource("15_mim2x"),
+"flour": ExtResource("13_x3kw2"),
+"frosting": ExtResource("61_gliip"),
+"grape_flavoring": ExtResource("32_muy2m"),
+"hard_candy_bats": ExtResource("54_chfc7"),
+"hard_candy_eyeballs": ExtResource("56_7donw"),
+"hard_candy_ghosts": ExtResource("55_l2g4r"),
+"lavender_liner": ExtResource("34_bjaiv"),
+"lemon_flavoring": ExtResource("27_v8wai"),
+"lemongrass_liner": ExtResource("38_n0co0"),
+"lime_flavoring": ExtResource("28_17ko2"),
+"metal_liner": ExtResource("44_oii22"),
+"mint_flavoring": ExtResource("29_u703j"),
+"orange_flavoring": ExtResource("24_rrm56"),
+"pale_liner": ExtResource("33_567p8"),
+"party_liner": ExtResource("45_qrxrp"),
+"pastry_cream": ExtResource("65_7gmkm"),
+"piping_bag": ExtResource("62_3abv6"),
+"pudding": ExtResource("66_vgrn2"),
+"rainbow_sprinkles": ExtResource("53_8wjcf"),
+"raspberry_flavoring": ExtResource("22_adgfe"),
+"red_candied_flowers": ExtResource("47_vtyf6"),
+"sage_liner": ExtResource("37_e3biy"),
+"salmon_liner": ExtResource("41_yh1h7"),
+"sky_blue_liner": ExtResource("36_4cp2b"),
+"strawberry_flavoring": ExtResource("23_116ns"),
+"sugar": ExtResource("14_m877a"),
+"tangerine_liner": ExtResource("40_ybj02"),
+"ube_flavoring": ExtResource("31_j1vm0"),
+"whipped_cream": ExtResource("64_fk2pa"),
+"whipped_cream_piping_bag": ExtResource("63_yijkw"),
+"white_candied_flowers": ExtResource("49_5p0y7"),
+"white_chocolate_bar": ExtResource("19_frbe2"),
+"white_chocolate_chips": ExtResource("59_uwu7s"),
+"white_sprinkles": ExtResource("51_u428c"),
+"yellow_candied_flowers": ExtResource("48_lqiu4")
 })
-recipes = Dictionary[String, ExtResource("76_6ap16")]({
-"cake": ExtResource("93_esf28"),
-"cake batter": ExtResource("89_wvpx1"),
-"cake batter remix": ExtResource("90_jlnxu"),
-"cake slice": ExtResource("94_gwpyc"),
-"chocolate chips": ExtResource("77_o85is"),
-"cookie": ExtResource("91_msou8"),
-"cookie dough": ExtResource("87_rdjtn"),
-"cookie dough remix": ExtResource("88_pijhy"),
-"cupcake": ExtResource("92_rd3hd"),
-"dark chocolate chips": ExtResource("79_8agwv"),
-"frosting": ExtResource("80_5f1f0"),
-"frosting remix": ExtResource("81_g0ulb"),
-"frosting remix (single)": ExtResource("82_1brsl"),
-"pastry cream": ExtResource("85_qhuve"),
-"piping bag": ExtResource("82_cppgf"),
-"pudding": ExtResource("86_2t0ed"),
-"whipped cream": ExtResource("84_o37kl"),
-"whipped cream piping bag": ExtResource("83_36pqy"),
-"white chocolate chips": ExtResource("78_pk6e4")
+recipes = Dictionary[String, ExtResource("77_8agwv")]({
+"cake": ExtResource("95_rbrwm"),
+"cake batter": ExtResource("91_esf28"),
+"cake batter remix": ExtResource("92_gwpyc"),
+"cake slice": ExtResource("96_3t6t4"),
+"chocolate chips": ExtResource("78_5f1f0"),
+"cookie": ExtResource("93_m1k2e"),
+"cookie dough": ExtResource("89_msou8"),
+"cookie dough remix": ExtResource("90_rd3hd"),
+"cupcake": ExtResource("94_lotwb"),
+"dark chocolate chips": ExtResource("80_cppgf"),
+"frosting": ExtResource("81_36pqy"),
+"frosting remix": ExtResource("82_o37kl"),
+"frosting remix (single)": ExtResource("83_qhuve"),
+"pastry cream": ExtResource("87_wvpx1"),
+"piping bag": ExtResource("84_2t0ed"),
+"pudding": ExtResource("88_jlnxu"),
+"whipped cream": ExtResource("86_pijhy"),
+"whipped cream piping bag": ExtResource("85_rdjtn"),
+"white chocolate chips": ExtResource("79_g0ulb")
 })
-furnis = Dictionary[String, ExtResource("1_1xkvs")]({
-"countertop": ExtResource("3_g8ata"),
-"cupcake liner": ExtResource("4_ovruv"),
-"cuttingboard": ExtResource("5_7e3lv"),
-"fridge": ExtResource("6_bgkil"),
-"mixer": ExtResource("7_l3cr5"),
-"oven": ExtResource("8_3skj8"),
-"piping": ExtResource("9_xm3g8"),
-"storage": ExtResource("2_1brsl"),
-"trash": ExtResource("10_mtnqd")
+furnis = Dictionary[String, ExtResource("1_g8ata")]({
+"countertop": ExtResource("3_7e3lv"),
+"cupcake liner": ExtResource("4_bgkil"),
+"cuttingboard": ExtResource("5_l3cr5"),
+"fridge": ExtResource("6_3skj8"),
+"mixer": ExtResource("7_xm3g8"),
+"mover": ExtResource("11_w1rt5"),
+"oven": ExtResource("8_mtnqd"),
+"piping": ExtResource("9_kda5b"),
+"storage": ExtResource("2_ovruv"),
+"trash": ExtResource("10_grlub")
 })
 maps = Dictionary[String, String]({
 "Empty Room": "res://map/MapEmpty.tscn",

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FurniInfo" format=3 uid="uid://dgjxleo3p0cb5"]
+
+[ext_resource type="PackedScene" uid="uid://inkjt15gkdqm" path="res://map/FurniMover.tscn" id="1_1gsle"]
+[ext_resource type="Script" uid="uid://cg3yvhquhplvs" path="res://model/furni_info.gd" id="2_h5tu7"]
+
+[resource]
+script = ExtResource("2_h5tu7")
+name = "mover"
+scene = ExtResource("1_1gsle")
+cost = 500

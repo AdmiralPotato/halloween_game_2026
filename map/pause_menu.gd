@@ -3,21 +3,16 @@ extends CenterContainer
 @export var main_menu: PackedScene
 
 var previous_focus_holder: Control
-func pause () -> void:
+func pause() -> void:
 	previous_focus_holder = get_viewport().gui_get_focus_owner()
 	get_tree().paused = true
 	visible = true
 	%Resume.grab_focus()
 
-func resume () -> void:
+func resume() -> void:
 	get_tree().paused = false
 	if previous_focus_holder:
 		previous_focus_holder.grab_focus()
-
-
-# There's no signal for this, I guess, which makes me a little sad.
-func _process(_delta: float) -> void:
-	visible = get_tree().paused
 
 func _on_resume_pressed() -> void:
 	resume()

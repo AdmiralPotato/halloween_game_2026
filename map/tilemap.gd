@@ -20,6 +20,13 @@ class Tile extends RefCounted:
 var tiles: Dictionary[Vector2i, Tile]
 var pathfinder := AStarGrid2D.new()
 
+const NEIGHBORS = [
+	Vector2i(1, 0),
+	Vector2i(0, 1),
+	Vector2i(-1, 0),
+	Vector2i(0, -1),
+]
+
 func create_slots(minCoord: Vector2i, size: Vector2i, ...extra_args):
 	var args = extra_args
 	args.insert(0, null)
@@ -82,6 +89,12 @@ func set_save_state(save: Dictionary):
 ## in the center of the tile--where the tile itself would be placed.
 func to_world_point(xy: Vector2i) -> Vector3:
 	return Vector3(xy.x + 0.5, 0.0, xy.y + 0.5)
+
+
+## Returns the nearest tile point to a world position. This is an inverse of
+## to_world_point with rounding.
+func to_tile_point(pos: Vector3) -> Vector2i:
+	return Vector2i(int(roundf(pos.x - 0.5)), int(roundf(pos.z - 0.5)))
 
 
 ## Returns the coordinates of a tile that someone standing at `position` and
@@ -147,7 +160,7 @@ func swap_furni(xy: Vector2i, new_node: FurniNode, facing := Vector3.BACK) -> Fu
 		old_node.store_global_transform()
 		old_node.name = "FurniPickedUp"
 		remove_child(old_node)
-		old_node.pack()
+		old_node.pack(xy)
 		pathfinder.set_point_solid(xy, false)
 	tile.furni = new_node
 	if new_node:
@@ -174,8 +187,9 @@ func swap_furni(xy: Vector2i, new_node: FurniNode, facing := Vector3.BACK) -> Fu
 					rot = rot.rotated(Vector3.RIGHT, TAU / 4)
 		new_node.transform = Transform3D(rot, Vector3(xy.x+0.5, 0.0, xy.y+0.5))
 		new_node.name = "Furni%d_%d" % [xy.x, xy.y]
-		new_node.unpack()
+		new_node.unpack(xy)
 		pathfinder.set_point_solid(xy, true)
+	notify_neighbors(xy, old_node, new_node)
 	return old_node
 
 
@@ -200,6 +214,14 @@ static func basis_to_facing(b: Basis) -> Vector3:
 	return Vector3.BACK
 
 
+func notify_neighbors(xy: Vector2i, old: FurniNode, new: FurniNode) -> void:
+	for neigh in NEIGHBORS:
+		var neigh_pos: Vector2i = xy + neigh
+		var neigh_node := get_furni(neigh_pos)
+		if neigh_node:
+			neigh_node.neighbor_changed(neigh_pos, old, new)
+
+
 func rotate_furni(xy: Vector2i):
 	var tile := _get_tile(xy)
 	if not (tile and tile.furni):
@@ -209,6 +231,12 @@ func rotate_furni(xy: Vector2i):
 	tile.furni.store_global_transform()
 	tile.furni.rotate(Vector3.UP, TAU / 4)
 	tile.furni.animate_to_current_transform()
+	# Pretend we were picked up and placed to help nodes that depend on
+	# the state of their neighbors; defer the unpack until the animation
+	# finishes (so the orientation is correct)
+	tile.furni.pack(xy)
+	await tile.furni.finished_animating
+	tile.furni.unpack(xy)
 
 
 ## Interact with the furni at the given position.

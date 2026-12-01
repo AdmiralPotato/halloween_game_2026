@@ -67,6 +67,8 @@ func accept_item(_item: ItemNode) -> ItemNode:
 	if _item == self.item:
 		push_error("Woah! Accepted _item aliased with current _item, bailing out!")
 		return _item
+	auto_take_ready.emit()
+	auto_put_ready.emit()  # in case this item is stackable in some way
 	if _item.stack and self.item and self.item.stack:
 		# Try stacking first
 		var res := self.item.stack.accept(_item.stack)
@@ -125,12 +127,40 @@ func provide_item() -> ItemNode:
 	if ret:
 		ret.store_global_transform()
 	item = null
+	auto_put_ready.emit()
 	return ret
 
 func query_item() -> ItemNode:
 	return item
 
+func auto_put(item: ItemNode) -> bool:
+	if not self.item:
+		self.item = item
+		auto_take_ready.emit()
+		return true
+	else:
+		var result := self.item.stack.accept(item.stack)
+		item.stack = result.rest
+		if result.success:
+			if item.stack:
+				item.stack.emit_changed()
+			self.item.stack.emit_changed()
+			auto_take_ready.emit()
+			item.finished_animating.emit.call_deferred()
+		return result.success
+
+func auto_take() -> Array[ItemNode]:
+	if item:
+		item.store_global_transform()
+		var result := [item]
+		item = null
+		auto_put_ready.emit()
+		return result
+	return []
+
 func interact(player: Player):
+	auto_put_ready.emit()
+	auto_take_ready.emit()
 	if (
 			player.held_object == null \
 			and item \

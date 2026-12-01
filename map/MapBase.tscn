@@ -179,6 +179,7 @@ script = ExtResource("16_ots2d")
 
 [node name="PauseMenu" type="CenterContainer" parent="." unique_id=1681424694 groups=["dialogs"]]
 process_mode = 3
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

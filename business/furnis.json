@@ -34,5 +34,9 @@
 	"trash": {
 		"path": "res://map/FurniTrash.tscn",
 		"cost": 500
+	},
+	"mover": {
+		"path": "res://map/FurniMover.tscn",
+		"cost": 500
 	}
 }
