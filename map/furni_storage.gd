@@ -99,6 +99,7 @@ func interact(player: Player):
 			and player.held_object.stack.item.is_category(
 				ItemInfo.Category.CONTAINER
 			)
+			and player.held_object.stack.item.can_contain(stack.item)
 		):
 			var result := stack.split(1)
 			stack = result[0]

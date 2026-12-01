@@ -153,7 +153,10 @@ func interact(player: Player):
 			and player.held_object.stack.item.is_category(ItemInfo.Category.CONTAINER)
 	):
 		if item and item.stack:
-			if not item.stack.item.is_category(ItemInfo.Category.CONTAINER):
+			if (
+					not item.stack.item.is_category(ItemInfo.Category.CONTAINER)
+					and player.held_object.stack.item.can_contain(item.stack.item)
+			):
 				# Put this item inside the held container
 				player.held_object.stack.contents.append(item.stack)
 				player.held_object.stack.emit_changed()
