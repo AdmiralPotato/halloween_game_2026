@@ -100,7 +100,10 @@ func auto_put(item: ItemNode) -> bool:
 func auto_take() -> Array[ItemNode]:
 	if not stack:
 		return []
-	var result := stack.split(1)
+	var stack_size := maxi(stack.item.max_stack_size, 1)
+	if stack.count < stack_size:
+		return []
+	var result := stack.split(stack_size)
 	stack = result[0]
 	if result[1]:
 		var node := ItemNode.make_node(result[1])

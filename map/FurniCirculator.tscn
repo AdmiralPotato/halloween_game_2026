@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://rg5nngya6umk"]
+
+[ext_resource type="Script" uid="uid://cikxqhrocs4la" path="res://map/furni_circulator.gd" id="1_471ua"]
+[ext_resource type="PackedScene" uid="uid://gt8liju6f0r7" path="res://assets/furni_circulator_right_0.glb" id="1_odxfn"]
+[ext_resource type="PackedScene" uid="uid://dl7ph3wysmwd6" path="res://assets/furni_circulator_left_0.glb" id="2_471ua"]
+[ext_resource type="Texture2D" uid="uid://dt2ilbgllq6wj" path="res://assets/touch_button_circle_pressed.tres" id="4_n0s2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_odxfn"]
+size = Vector3(1, 0.8, 1)
+
+[node name="FurniCirculator" type="Node3D" unique_id=449235183]
+script = ExtResource("1_471ua")
+current_scene = "uid://rg5nngya6umk"
+
+[node name="Meshes" type="Node3D" parent="." unique_id=1515815215]
+
+[node name="Right" parent="Meshes" unique_id=199867922 instance=ExtResource("1_odxfn")]
+
+[node name="Left" parent="Meshes" unique_id=1245353500 instance=ExtResource("2_471ua")]
+visible = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1746276595]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=288973338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_odxfn")
+
+[node name="Item" type="Marker3D" parent="." unique_id=508783780]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="DebugPositionIndicator" type="Sprite3D" parent="." unique_id=1369993464]
+modulate = Color(0, 1, 0, 1)
+billboard = 1
+no_depth_test = true
+texture = ExtResource("4_n0s2m")

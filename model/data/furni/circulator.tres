@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FurniInfo" format=3 uid="uid://bbwjertlv362o"]
+
+[ext_resource type="PackedScene" uid="uid://rg5nngya6umk" path="res://map/FurniCirculator.tscn" id="1_dgud8"]
+[ext_resource type="Script" uid="uid://cg3yvhquhplvs" path="res://model/furni_info.gd" id="2_78hsp"]
+
+[resource]
+script = ExtResource("2_78hsp")
+name = "circulator"
+scene = ExtResource("1_dgud8")
+cost = 500

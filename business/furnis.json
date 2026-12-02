@@ -38,5 +38,13 @@
 	"mover": {
 		"path": "res://map/FurniMover.tscn",
 		"cost": 500
+	},
+	"circulator": {
+		"path": "res://map/FurniCirculator.tscn",
+		"cost": 500
+	},
+	"splitter": {
+		"path": "res://map/FurniSplitter.tscn",
+		"cost": 500
 	}
 }

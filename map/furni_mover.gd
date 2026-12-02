@@ -5,7 +5,6 @@ extends FurniCountertop
 const DIR_SOURCE := Vector3(0, 0, -1)
 const DIR_DESTINATION := Vector3(0, 0, 1)
 
-var busy := false  # true while we're still animating a motion
 var trying_take := true
 var trying_put := true
 var source: FurniNode = null:
@@ -31,9 +30,6 @@ func _on_auto_take_ready():
 func _on_auto_put_ready():
 	trying_put = true
 
-func _on_any_animation_finished():
-	busy = false
-
 func auto_disconnect():
 	source = null
 	destination = null
@@ -54,10 +50,9 @@ func neighbor_changed(xy: Vector2i, old: FurniNode, new: FurniNode):
 	auto_reconnect()
 
 func _process(_delta: float) -> void:
-	if busy:
-		# Do nothing while we wait for an animation to finish
-		return
 	if item:
+		if item.is_animating:
+			return  # don't do anything while we're still rendering an animation
 		# If we have an item, try putting it in the adjacent one if possible.
 		if trying_put and destination:
 			var old_item := item
@@ -65,8 +60,6 @@ func _process(_delta: float) -> void:
 			if trying_put:
 				old_item.last_global_transform = %Item.global_transform
 				old_item.animate_to_current_transform()
-				old_item.finished_animating.connect(_on_any_animation_finished, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
-				busy = true
 				item = null  # safely frees the item if auto_put() didn't take ownership
 				auto_put_ready.emit()
 	else:
@@ -74,19 +67,10 @@ func _process(_delta: float) -> void:
 		if trying_take and source:
 			var result: Array[ItemNode] = []
 			result.assign(source.auto_take())
-			print('FM._p: ', source, '.auto_take() = ', result)
 			if result:
 				item = result[0]
-				item.animate_to_current_transform()
-				item.finished_animating.connect(_on_any_animation_finished, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
-				busy = true
+				if not item.is_animating:
+					item.animate_to_current_transform()
 				auto_take_ready.emit()
 			else:
 				trying_take = false
-
-func tile_in_local_direction(offset: Vector3) -> FurniNode:
-	var point := global_position + basis * offset
-	var tile := Global.tilemap.to_tile_point(point)
-	var furni := Global.tilemap.get_furni(tile)
-	print('TILD: ', point, ' -> ', tile, ' -> ', furni)
-	return furni

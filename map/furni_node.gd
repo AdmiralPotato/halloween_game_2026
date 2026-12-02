@@ -83,6 +83,17 @@ func neighbor_changed(xy: Vector2i, old: FurniNode, new: FurniNode):
 	pass
 
 
+## Get the tile offset from this one by offset, interpreted in local space. In
+## general, "front" will be +Z (Vector3(0, 0, 1)) and up is +Y for most assets
+## (where in Blender front will be -Y and up +Z). Useful for automation nodes,
+## which need to find their oriented neighbors.
+func tile_in_local_direction(offset: Vector3) -> FurniNode:
+	var point := global_position + basis * offset
+	var tile := Global.tilemap.to_tile_point(point)
+	var furni := Global.tilemap.get_furni(tile)
+	return furni
+
+
 func _ready():
 	if get_parent() is Tilemap:
 		unpack((get_parent() as Tilemap).to_tile_point(global_position))

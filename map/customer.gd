@@ -175,6 +175,7 @@ class BuyFrom extends State:
 			furni.item.stack = split[0]
 		else:
 			furni.item = null
+		furni.on_customer_take()
 		var registers: Array[Vector2i] = \
 			Global.tilemap.get_tiles_of_type(preload("res://map/furni_cashregister.gd"))
 		if registers.is_empty():

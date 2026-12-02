@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FurniInfo" format=3 uid="uid://finw3wcbq818"]
+
+[ext_resource type="PackedScene" uid="uid://b3xd74x2s1a6b" path="res://map/FurniSplitter.tscn" id="1_ndw30"]
+[ext_resource type="Script" uid="uid://cg3yvhquhplvs" path="res://model/furni_info.gd" id="2_sb25h"]
+
+[resource]
+script = ExtResource("2_sb25h")
+name = "splitter"
+scene = ExtResource("1_ndw30")
+cost = 500

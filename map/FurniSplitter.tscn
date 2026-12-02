@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3xd74x2s1a6b"]
+
+[ext_resource type="Script" uid="uid://byoyyrbbb3ihq" path="res://map/furni_splitter.gd" id="1_8lex7"]
+[ext_resource type="PackedScene" uid="uid://boyx310ripl5f" path="res://assets/furni_splitter_0.glb" id="1_a3k5t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8lex7"]
+size = Vector3(1, 0.8, 1)
+
+[node name="FurniSplitter" type="Node3D" unique_id=392142110]
+script = ExtResource("1_8lex7")
+current_scene = "uid://b3xd74x2s1a6b"
+
+[node name="splitter" parent="." unique_id=1479456152 instance=ExtResource("1_a3k5t")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1290286499]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=331944838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_8lex7")
+
+[node name="Item" type="Marker3D" parent="." unique_id=896972795]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

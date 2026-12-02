@@ -12,6 +12,8 @@
 [ext_resource type="Resource" uid="uid://dsgjn1cb2618l" path="res://model/data/furni/trash.tres" id="10_grlub"]
 [ext_resource type="Resource" uid="uid://dgjxleo3p0cb5" path="res://model/data/furni/mover.tres" id="11_w1rt5"]
 [ext_resource type="Script" uid="uid://2hntn2isrv74" path="res://model/item_info.gd" id="12_j6lnc"]
+[ext_resource type="Resource" uid="uid://bbwjertlv362o" path="res://model/data/furni/circulator.tres" id="12_ovruv"]
+[ext_resource type="Resource" uid="uid://finw3wcbq818" path="res://model/data/furni/splitter.tres" id="13_7e3lv"]
 [ext_resource type="Resource" uid="uid://ddmmcej5lm5pc" path="res://model/data/items/flour.tres" id="13_x3kw2"]
 [ext_resource type="Resource" uid="uid://cj287n17bxna2" path="res://model/data/items/sugar.tres" id="14_m877a"]
 [ext_resource type="Resource" uid="uid://sp4b1un2g2p5" path="res://model/data/items/egg.tres" id="15_mim2x"]
@@ -188,6 +190,7 @@ recipes = Dictionary[String, ExtResource("77_8agwv")]({
 "white chocolate chips": ExtResource("79_g0ulb")
 })
 furnis = Dictionary[String, ExtResource("1_g8ata")]({
+"circulator": ExtResource("12_ovruv"),
 "countertop": ExtResource("3_7e3lv"),
 "cupcake liner": ExtResource("4_bgkil"),
 "cuttingboard": ExtResource("5_l3cr5"),
@@ -196,6 +199,7 @@ furnis = Dictionary[String, ExtResource("1_g8ata")]({
 "mover": ExtResource("11_w1rt5"),
 "oven": ExtResource("8_mtnqd"),
 "piping": ExtResource("9_kda5b"),
+"splitter": ExtResource("13_7e3lv"),
 "storage": ExtResource("2_ovruv"),
 "trash": ExtResource("10_grlub")
 })

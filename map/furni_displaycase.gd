@@ -21,3 +21,6 @@ func update_cost():
 		%Cost.text = "$" + str(int(ceil(item.stack.sell_price / max(1, item.stack.count))))
 	else:
 		%Cost.visible = false
+
+func on_customer_take():
+	auto_put_ready.emit()

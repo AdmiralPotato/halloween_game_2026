@@ -95,6 +95,11 @@ func register_debug_info(_dp: DebugPanel):
 	DebugPanel.monitor("Held Object", self, "held_object", 1)
 
 
+func _show_popup(inode: ItemNode):
+	if is_instance_valid(inode) and inode.is_inside_tree():
+		cursor.popup_at(inode.global_position)
+
+
 func _physics_process(delta):
 	pointing = \
 			Global.tilemap.find_tile(position, basis.z, PICK_RANGE)
@@ -116,7 +121,7 @@ func _physics_process(delta):
 					# capture a closure so we can evaluate inode.global_position
 					# at a later time
 					inode.finished_animating.connect(
-							func(): cursor.popup_at(inode.global_position),
+							_show_popup.bind(inode),
 							CONNECT_ONE_SHOT
 					)
 				else:

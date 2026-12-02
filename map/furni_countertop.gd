@@ -151,9 +151,18 @@ func auto_put(item: ItemNode) -> bool:
 
 func auto_take() -> Array[ItemNode]:
 	if item:
-		item.store_global_transform()
-		var result := [item]
-		item = null
+		var result: Array[ItemNode]
+		if item.stack.count == 1:
+			item.store_global_transform()
+			result = [item]
+			item = null
+		else:
+			var split := item.stack.split(1)
+			item.stack = split[0]
+			var node := ItemNode.make_node(split[1])
+			node.global_transform = item.global_transform
+			node.last_global_transform = item.global_transform
+			result = [node]
 		auto_put_ready.emit()
 		return result
 	return []
