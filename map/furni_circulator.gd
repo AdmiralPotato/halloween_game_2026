@@ -72,10 +72,12 @@ func _process(_delta: float) -> void:
 			return
 		if old_item.is_animating:
 			return
-		if tile.auto_put(item):
-			old_item.last_global_transform = %Item.global_transform
-			old_item.animate_to_current_transform()
-			item = null  # in case ownership wasn't transferred
+		if tile.auto_put(old_item):
+			if not old_item.stack:
+				item = null
+			else:
+				old_item.last_global_transform = %Item.global_transform
+				old_item.animate_to_current_transform()
 			current_index = next_index
 		else:
 			tile.auto_put_ready.connect(_on_retry, CONNECT_ONE_SHOT | CONNECT_DEFERRED)

@@ -63,9 +63,13 @@ signal auto_take_ready
 
 
 ## Called by automation to check if an item can be put into this; it should
-## return true if the item was successfully placed (and ownership should be
-## transferred). On false, the item should not change ownership, and automation
+## return true if the item was successfully placed. On false, the automation
 ## won't poll this again until auto_put_ready is emitted.
+##
+## The given ItemNode _should not_ change ownership, but may be mutated. In
+## particular, if .stack is null afterward, this ItemNode should be deleted.
+## This signal is independent of the return, but in general this method SHOULD
+## NOT mutate item if it returns false.
 func auto_put(item: ItemNode) -> bool:
 	return false
 

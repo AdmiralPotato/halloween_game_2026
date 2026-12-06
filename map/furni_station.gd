@@ -138,7 +138,10 @@ func auto_put(item: ItemNode) -> bool:
 		# If we're crafting, don't allow puts
 		return false
 	if not self.item:
-		self.item = item
+		self.item = ItemNode.make_node(item.stack)
+		item.stack = null
+		self.item.last_global_transform = item.global_transform
+		self.item.animate_to_current_transform()
 		try_craft()
 		return true
 	else:

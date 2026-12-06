@@ -49,12 +49,15 @@ func _process(_delta: float) -> void:
 		node.global_transform = %Item.global_transform
 		node.last_global_transform = %Item.global_transform
 		if tile.auto_put(node):
-			item.stack.contents.remove_at(-1)
+			if not node.stack:
+				item.stack.contents.remove_at(-1)
+			else:
+				item.stack.contents[-1] = node.stack
 			item.stack.emit_changed()
 		else:
-			node.free()
 			tile.auto_put_ready.connect(_on_retry, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 			working = false
+		node.free()
 	else:
 		var tile := tile_in_local_direction(DIR_CONTAINER)
 		if not tile:

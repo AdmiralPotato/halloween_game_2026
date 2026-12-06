@@ -55,12 +55,13 @@ func _process(_delta: float) -> void:
 			return  # don't do anything while we're still rendering an animation
 		# If we have an item, try putting it in the adjacent one if possible.
 		if trying_put and destination:
-			var old_item := item
 			trying_put = destination.auto_put(item)
 			if trying_put:
-				old_item.last_global_transform = %Item.global_transform
-				old_item.animate_to_current_transform()
-				item = null  # safely frees the item if auto_put() didn't take ownership
+				if not item.stack:
+					item = null
+				else:
+					item.last_global_transform = %Item.global_transform
+					item.animate_to_current_transform()
 				auto_put_ready.emit()
 	else:
 		# If we don't have an item, try taking from the adjacent node.
