@@ -162,19 +162,36 @@ class BuyFrom extends State:
 		if not (furni and furni.item and furni.item.stack):
 			return ChooseState.new(owner)
 		furni.item.store_global_transform()
+		var item_stack := furni.item.stack
+		var set_stack := func(stack: ItemStack):
+			if stack:
+				furni.item.stack = stack
+			else:
+				furni.item = null
+		if (
+			furni.item.stack.item.is_category(ItemInfo.Category.CONTAINER)
+			and furni.item.stack.contents.size() > 0
+		):
+			item_stack = furni.item.stack.contents[0]
+			set_stack = func(stack: ItemStack):
+				if stack:
+					furni.item.stack.contents[0] = stack
+				else:
+					furni.item.stack.contents.pop_front()
+				furni.item.stack.emit_changed()
 		var amount := int(clamp(
 			-log(randf()) * MEDIAN,
 			1.0,
-			furni.item.stack.item.max_stack_size,
+			item_stack.item.max_stack_size,
 		))
-		var split := furni.item.stack.split(amount)
+		var split := item_stack.split(amount)
 		var node := ItemNode.make_node(split[1])
 		node.last_global_transform = furni.item.global_transform
 		owner.item = node
 		if split[0]:
-			furni.item.stack = split[0]
+			set_stack.call(split[0])
 		else:
-			furni.item = null
+			set_stack.call(null)
 		furni.on_customer_take()
 		var registers: Array[Vector2i] = \
 			Global.tilemap.get_tiles_of_type(preload("res://map/furni_cashregister.gd"))
