@@ -166,6 +166,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("toggle_rearrange"):
 		in_rearrange_mode = !in_rearrange_mode
+		get_parent().find_child('FurnitureMoveModeIndicator').visible = in_rearrange_mode
 		indicator_material.emission = indicator_color
 		get_viewport().set_input_as_handled()
 
