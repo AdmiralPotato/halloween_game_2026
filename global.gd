@@ -50,3 +50,4 @@ func set_save_state(save: Dictionary):
 	get_tree().change_scene_to_file(save.map)
 	await get_tree().scene_changed
 	get_tree().current_scene.set_save_state(save.scene)
+	scene_change_info.path = save.map

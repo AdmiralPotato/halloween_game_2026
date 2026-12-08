@@ -28,7 +28,7 @@ var next_index: int:
 @onready var current_index: int = start_index:
 	set(idx):
 		current_index = idx
-		if has_node(^"DebugPositionIndicator"):
+		if is_node_ready() and has_node(^"DebugPositionIndicator"):
 			$DebugPositionIndicator.global_position = \
 				global_position + basis * DIR_ORDER_RIGHT[current_index]
 			$DebugPositionIndicator.modulate = (
@@ -38,6 +38,22 @@ var next_index: int:
 			)
 
 var working: bool = true
+
+func get_save_state() -> Dictionary:
+	var state := super()
+	state.right = direction_right
+	state.cur = current_index
+	return state
+
+func set_save_state(save: Dictionary) -> void:
+	super(save)
+	var _restore_state = func():
+		direction_right = save.right
+		current_index = save.cur
+	if is_node_ready():
+		_restore_state.call()
+	else:
+		ready.connect(_restore_state, CONNECT_ONE_SHOT)
 
 func _on_retry():
 	working = true

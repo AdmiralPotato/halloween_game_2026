@@ -33,12 +33,22 @@ func get_save_state() -> Dictionary:
 	return save
 
 
+func  _start_with_time(time_left: float) -> void:
+	print('FS: restarting with ', time_left, 's')
+	recipe_timer.start(time_left)
+	status_indicator.start()
+	stored_ingredients = item  # needed so this doesn't cancel on next process
+
+
 func set_save_state(save: Dictionary) -> void:
 	super(save)
 	if 'time_left' in save:
 		eventual_result = ItemStack.from_save_state(save.result)
-		recipe_timer.start(save.time_left)
-		status_indicator.start()
+		var _start_timer := _start_with_time.bind(save.time_left)
+		if is_node_ready():
+			_start_timer.call()
+		else:
+			ready.connect(_start_timer, CONNECT_ONE_SHOT)
 
 
 func set_item(it: ItemNode):
@@ -95,7 +105,7 @@ func try_craft() -> bool:
 	)
 	for recipe in my_recipes:
 		var info = recipe.matches(Array([item.stack], TYPE_OBJECT, "Resource", ItemStack))
-		print("try recipe: ", recipe, " result: ", info)
+		print("FS: try recipe: ", recipe, " result: ", info)
 		if info.success:
 			# TODO: wait for this result and show progress
 			var stack: ItemStack = recipe.output.duplicate(true)\
@@ -120,7 +130,7 @@ func try_craft() -> bool:
 				if container_stack.modifiers.size() > 0:
 					inner_stack.modifiers.append_array(item.stack.modifiers)
 					container_stack.modifiers.clear()
-			print("success: will make ", stack, " in ", recipe.time * info.multiplicity, "s")
+			print("FS: success: will make ", stack, " in ", recipe.time * info.multiplicity, "s")
 			eventual_result = stack
 			stored_ingredients = item
 			stored_stack = item.stack
@@ -185,19 +195,20 @@ func _process(_delta: float) -> void:
 
 
 func cancel_craft():
+	print('FS: canceled craft')
 	# We connect to .changed with ONE_SHOT to be sure we're only notified about
 	# stack changes _once_. However, other actions (like taking the ItemNode)
 	# can call this, so we can't be sure that the connection removed itself.
 	# In that case, we have to avoid leaking the connection ourselves, and do
 	# it on the stored stack (in case the ItemNode's stack changed meantime).
-	if stored_stack.changed.is_connected(cancel_craft):
+	if stored_stack and stored_stack.changed.is_connected(cancel_craft):
 		stored_stack.changed.disconnect(cancel_craft)
 	recipe_timer.stop()
 	status_indicator.stop()
 	update_animation()
 
 func _on_recipe_timeout():
-	if stored_stack.changed.is_connected(cancel_craft):
+	if stored_stack and stored_stack.changed.is_connected(cancel_craft):
 		stored_stack.changed.disconnect(cancel_craft)
 	item = ItemNode.make_node(eventual_result)
 	status_indicator.stop()
