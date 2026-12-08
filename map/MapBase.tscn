@@ -137,11 +137,11 @@ data = {
 }
 metadata/_edit_group_ = true
 
-[node name="DebugPanel" parent="." unique_id=249136689 instance=ExtResource("13_7yr34")]
-
 [node name="SpawnCustomer" type="Timer" parent="." unique_id=982563971]
 wait_time = 2.0
 one_shot = true
+
+[node name="DebugPanel" parent="." unique_id=249136689 instance=ExtResource("13_7yr34")]
 
 [node name="DebtMeter" parent="." unique_id=2069736029 instance=ExtResource("8_e2be0")]
 
@@ -248,6 +248,40 @@ visible = false
 
 [node name="CupcakeLinerOverlay" parent="." unique_id=1395101364 groups=["dialogs"] instance=ExtResource("14_1dc6w")]
 visible = false
+
+[node name="FurnitureMoveModeIndicator" type="Control" parent="." unique_id=2055950598]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_right = 120.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 40)
+
+[node name="Panel" type="Panel" parent="FurnitureMoveModeIndicator" unique_id=862649151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="FurnitureMoveModeIndicator/Panel" unique_id=1975299002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "FURNITURE MOVE MODE"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="SpawnCustomer" to="." method="_on_spawn_customer_timeout"]
 [connection signal="purchase_furni" from="Shop" to="." method="_on_shop_purchase_furni"]

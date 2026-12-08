@@ -20,11 +20,12 @@ const commonColors: Record<string, { base: string; shadow: string; }> = {
 };
 
 const fileNames: Record<string, string> = {
-	cake_batter: 'TILES-batter.png',
 	cake: 'TILES-cake.png',
 	cake_slice: 'TILES-cake-slice.png',
 	cookie: 'TILES-cookie-baked.png',
 	cupcake: 'TILES-cupcake-baked.png',
+	batter: 'TILES-batter-naked.png',
+	batter_in_bowl: 'TILES-batter.png',
 	batter_in_cake_pan: 'TILES-batter-in-cake-pan.png',
 	batter_in_cupcake_pan: 'TILES-batter-in-cupcake-pan.png',
 	cookie_dough: 'TILES-dough-naked.png',
@@ -45,9 +46,9 @@ type ComboSpriteInfo = {
 	party?: SpriteInfo
 };
 const comboSpriteInfo: Record<string, ComboSpriteInfo> = {
-	cake_batter: {
-		light: { file: fileNames.cake_batter, x: 0, y: 0 },
-		dark: { file: fileNames.cake_batter, x: 1, y: 0 },
+	batter: {
+		light: { file: fileNames.batter, x: 0, y: 0 },
+		dark: { file: fileNames.batter, x: 1, y: 0 },
 	},
 	cookie_dough: {
 		light: { file: fileNames.cookie_dough, x: 0, y: 0 },
@@ -81,6 +82,10 @@ const comboSpriteInfo: Record<string, ComboSpriteInfo> = {
 		light: { file: fileNames.cupcake, x: 4, y: 0 },
 		dark: { file: fileNames.cupcake, x: 5, y: 0 },
 		party: { file: fileNames.cupcake, x: 6, y: 0 },
+	},
+	batter_in_bowl: {
+		light: { file: fileNames.batter_in_bowl, x: 0, y: 0 },
+		dark: { file: fileNames.batter_in_bowl, x: 1, y: 0 },
 	},
 	batter_in_cake_pan_base: {
 		light: { file: fileNames.batter_in_cake_pan, x: 0, y: 0 },
@@ -216,25 +221,49 @@ const data: Record<string, Record<string, Record<string, DrawLayer>>> = {
 	cake_batter: {
 		// Always draw:
 		base: {
-			root: quickComboTile(comboSpriteInfo.cake_batter, 'mix', '#f9ebcb', '#e0c074'),
+			root: quickComboTile(comboSpriteInfo.batter, 'mix', '#f9ebcb', '#e0c074'),
 		},
 		// Draw once per count in modifiers:
 		flavoring_modifiers: {
-			...makeFlavorings(comboSpriteInfo.cake_batter),
+			...makeFlavorings(comboSpriteInfo.batter),
 		},
 		// Draw once if any quantity is present in modifiers:
 		other_modifiers: {
-			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 0, y: 1 },
-			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 1, y: 1 },
-			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 2, y: 1 },
-			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 3, y: 1 },
-			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 4, y: 1 },
-			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 5, y: 1 },
-			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 6, y: 1 },
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.batter, x: 0, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.batter, x: 1, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.batter, x: 2, y: 1 },
+			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.batter, x: 3, y: 1 },
+			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.batter, x: 4, y: 1 },
+			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.batter, x: 5, y: 1 },
+			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.batter, x: 6, y: 1 },
 		},
 		// Always draw:
 		other: {
-			bowl: { type: 'sprite', mode: 'mix', file: fileNames.cake_batter, x: 2, y: 0 }
+			bowl: { type: 'sprite', mode: 'mix', file: fileNames.batter, x: 2, y: 0 }
+		}
+	},
+	cake_batter_in_bowl: {
+		// Always draw:
+		base: {
+			root: quickComboTile(comboSpriteInfo.batter_in_bowl, 'mix', '#f9ebcb', '#e0c074'),
+		},
+		// Draw once per count in modifiers:
+		flavoring_modifiers: {
+			...makeFlavorings(comboSpriteInfo.batter_in_bowl),
+		},
+		// Draw once if any quantity is present in modifiers:
+		other_modifiers: {
+			chocolate_chips:       { type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 0, y: 1 },
+			white_chocolate_chips: { type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 1, y: 1 },
+			dark_chocolate_chips:  { type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 2, y: 1 },
+			chocolate_sprinkles:   { type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 3, y: 1 },
+			white_sprinkles:       { type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 4, y: 1 },
+			ball_bearing_sprinkles:{ type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 5, y: 1 },
+			rainbow_sprinkles:     { type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 6, y: 1 },
+		},
+		// Always draw:
+		other: {
+			bowl: { type: 'sprite', mode: 'mix', file: fileNames.batter_in_bowl, x: 2, y: 0 }
 		}
 	},
 	cookie_dough: {
