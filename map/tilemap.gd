@@ -83,6 +83,18 @@ func set_save_state(save: Dictionary):
 			add_child(tiles[pt].furni)
 			pathfinder.set_point_solid(pt)
 	mess_with_children()
+	# broadcast a neighbor-changed everywhere--in many cases this is spurious,
+	# but some nodes need to cache their neighbors, which have rapidly been
+	# changed by the load process above
+	for x in range(pathfinder.region.position.x, pathfinder.region.end.x):
+		for y in range(pathfinder.region.position.y, pathfinder.region.end.y):
+			var pt := Vector2i(x, y)
+			var furni := get_furni(pt)
+			if furni:
+				for neigh in NEIGHBORS:
+					var n := get_furni(pt + neigh)
+					if n:
+						furni.neighbor_changed(pt + neigh, null, n)
 
 
 ## Convert a tile position to a world position. This position is on the floor,
@@ -119,14 +131,14 @@ func _get_tile(xy: Vector2i) -> Tile:
 
 ## Returns the furni node at the given tile coordinates, or null if there is
 ## no tile there.
-func get_furni(xy: Vector2i) -> Node3D:
+func get_furni(xy: Vector2i) -> FurniNode:
 	var tile := _get_tile(xy)
 	if tile: return tile.furni
 	else: return null
 
 ## Returns the item node at the given tile coordinates, or null if there is
 ## no tile there.
-func get_item(xy: Vector2i) -> Node3D:
+func get_item(xy: Vector2i) -> ItemNode:
 	var tile := _get_tile(xy)
 	if tile: return tile.item
 	else: return null

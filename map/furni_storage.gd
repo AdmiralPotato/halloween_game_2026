@@ -85,15 +85,14 @@ func query_item() -> ItemNode:
 func auto_put(item: ItemNode) -> bool:
 	if not stack:
 		stack = item.stack
-		item.finished_animating.emit.call_deferred()
+		item.stack = null
 		return true
 	else:
 		if stack.is_stackable(item.stack):
 			# check this manually because we ignore count limits .accept would impose
 			stack.count += item.stack.count
 			stack.emit_changed()
-			item.finished_animating.emit.call_deferred()  # advance state even though we don't steal this node
-			item.queue_free()
+			item.stack = null
 			return true
 		return false
 

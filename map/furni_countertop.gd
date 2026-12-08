@@ -47,7 +47,7 @@ func get_item() -> ItemNode:
 
 func set_item(it: ItemNode):
 	if !item_mount:
-		ready.connect(set_item.bind(it), CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+		ready.connect(set_item.bind(it), CONNECT_ONE_SHOT)
 		return
 	while item_mount.get_child_count() > 0:
 		item_mount.remove_child(item_mount.get_child(0))

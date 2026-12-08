@@ -44,9 +44,11 @@ func get_save_state() -> Dictionary:
 	return {
 		tilemap = $Tilemap.get_save_state(),
 		player = $Player.get_save_state(),
+		size = [number_of_tiles.x, number_of_tiles.y],
 	}
 
 func set_save_state(save: Dictionary):
+	number_of_tiles = Vector2i(int(save.size[0]), int(save.size[1]))
 	$Tilemap.set_save_state(save.tilemap)
 	$Player.set_save_state(save.player)
 
