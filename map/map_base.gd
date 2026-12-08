@@ -48,7 +48,8 @@ func get_save_state() -> Dictionary:
 	}
 
 func set_save_state(save: Dictionary):
-	number_of_tiles = Vector2i(int(save.size[0]), int(save.size[1]))
+	if 'size' in save:
+		number_of_tiles = Vector2i(int(save.size[0]), int(save.size[1]))
 	$Tilemap.set_save_state(save.tilemap)
 	$Player.set_save_state(save.player)
 

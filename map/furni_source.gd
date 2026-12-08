@@ -55,12 +55,16 @@ func accept_item(item: ItemNode) -> ItemNode:
 		return null
 	return item
 
+func play_activate():
+	if not $StaticBody3D/storageBox_v1/AnimationPlayer.is_playing():
+		$StaticBody3D/storageBox_v1/AnimationPlayer.play("furni_storage_box_activate")
+
 func provide_item() -> ItemNode:
 	var item := ItemNode.make_node(stack)
 	add_child(item)
 	item.global_position = $StaticBody3D/ItemNode.global_position
 	item.store_global_transform()
-	$StaticBody3D/storageBox_v1/AnimationPlayer.play("furni_storage_box_activate")
+	play_activate()
 	return item
 
 func query_item() -> ItemNode:

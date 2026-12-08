@@ -63,6 +63,11 @@ func accept_item(item: ItemNode) -> ItemNode:
 	return null
 
 
+func play_activate():
+	if not $StaticBody3D/storageBox_v1/AnimationPlayer.is_playing():
+		$StaticBody3D/storageBox_v1/AnimationPlayer.play("furni_storage_box_activate")
+
+
 func provide_item() -> ItemNode:
 	auto_put_ready.emit()
 	if stack and stack.count >= 1:
@@ -72,6 +77,7 @@ func provide_item() -> ItemNode:
 		add_child(node)  # need to be in tree to store transform
 		node.global_position = $ItemNode.global_position
 		node.store_global_transform()
+		play_activate()
 		return node
 	return null
 
@@ -107,6 +113,7 @@ func auto_take() -> Array[ItemNode]:
 	if result[1]:
 		var node := ItemNode.make_node(result[1])
 		node.last_global_transform = $ItemNode.global_transform
+		play_activate()
 		return [node]
 	return []
 

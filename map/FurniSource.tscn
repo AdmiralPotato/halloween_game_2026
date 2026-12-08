@@ -20,7 +20,7 @@ disabled = true
 
 [node name="storageBox_v1" parent="StaticBody3D" unique_id=383906389 instance=ExtResource("2_8bmqu")]
 
-[node name="Skeleton3D" parent="StaticBody3D/storageBox_v1/bones_storage_box" parent_id_path=PackedInt32Array(383906389, 702633252) index="0" unique_id=1759833409]
+[node name="Skeleton3D" parent="StaticBody3D/storageBox_v1/bones_storage_box" parent_id_path=PackedInt32Array(383906389, 1356485712) index="0" unique_id=2027595341]
 bones/1/rotation = Quaternion(1.9453799e-08, 2.3729818e-08, -0.6339889, 0.77334213)
 bones/1/scale = Vector3(1, 1, 1)
 bones/2/scale = Vector3(1, 1, 1)

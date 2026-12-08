@@ -30,6 +30,8 @@ func get_save_state() -> Dictionary:
 	if not recipe_timer.is_stopped():
 		save.time_left = recipe_timer.time_left
 		save.result = eventual_result.get_save_state()
+	if result_ready:
+		save.ready = true
 	return save
 
 
@@ -49,6 +51,7 @@ func set_save_state(save: Dictionary) -> void:
 			_start_timer.call()
 		else:
 			ready.connect(_start_timer, CONNECT_ONE_SHOT)
+	result_ready = 'ready' in save
 
 
 func set_item(it: ItemNode):
