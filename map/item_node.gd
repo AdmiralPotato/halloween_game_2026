@@ -108,7 +108,10 @@ func update_stack_rendering():
 			if stack.item.name == 'bowl' and first_bowl:
 				render_stack = first_bowl
 				render_stack_item_name = render_stack.item.name
-				if render_stack.item.matches_spec('cookie_dough'):
+				if render_stack.item.matches_any_spec([
+					'cookie_dough',
+					'cake_batter',
+				]):
 					render_stack_item_name += '_in_bowl'
 			render_contents = remaining_contents
 		$Sprite.texture = render_recipe(
@@ -215,7 +218,8 @@ static func render_recipe (
 	match recipe_name:
 		'frosting': return render_recipe_frosting(recipe, _modifiers)
 		'piping_bag': return render_recipe_frosting(recipe, _modifiers)
-		'cake_batter': return render_recipe_cookie_dough_in_bowl(recipe, _modifiers)
+		'cake_batter': return render_recipe_cookie_dough(recipe, _modifiers)
+		'cake_batter_in_bowl': return render_recipe_cookie_dough_in_bowl(recipe, _modifiers)
 		'cake': return render_recipe_cake(recipe, _modifiers, _finishers)
 		'cake_pan': return render_recipe_cake_pan(recipe, _modifiers, _contents)
 		'cake_piping': return render_recipe_cake_piping(recipe, _modifiers)
