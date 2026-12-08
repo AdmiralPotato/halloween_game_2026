@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://md12a12b6axo" path="res://ui/main_menu.gd" id="1_t7e0r"]
 [ext_resource type="PackedScene" uid="uid://cxg5b1w6h1fdj" path="res://ui/loading.tscn" id="2_0dkrt"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jga7m"]
+bg_color = Color(0, 0, 0, 0.76862746)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ixreq"]
+font_size = 64
+
 [node name="MainMenu" type="MarginContainer" unique_id=1964352092]
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,6 +74,17 @@ unique_name_in_owner = true
 title = "Open a File"
 file_mode = 0
 access = 2
+
+[node name="Loading" type="Label" parent="." unique_id=739123148]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_jga7m")
+text = "LOADING..."
+label_settings = SubResource("LabelSettings_ixreq")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="item_selected" from="PanelContainer/WelcomeScreenContainer/MapList" to="." method="_on_map_list_item_selected"]
 [connection signal="pressed" from="PanelContainer/WelcomeScreenContainer/Create" to="." method="_on_create_pressed"]

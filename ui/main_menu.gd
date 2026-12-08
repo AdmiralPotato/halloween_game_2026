@@ -52,12 +52,22 @@ func web_file_callback(args):
 	event.target.files[0].text().then(_json_callback)
 
 
+func show_as_loading():
+	%Loading.visible = true
+	# 2 frames--since this event fires _before_ _process, things haven't rendered
+	# until the second signal
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
 func web_json_string_callback(args):
 	#print('web_json_string_callback: ', args[0])
+	await show_as_loading()
 	Global.set_save_state(JSON.parse_string(args[0]))
 
 
 func _on_open_dialog_file_selected(path):
+	await show_as_loading()
 	Global.set_save_state(
 			JSON.parse_string(
 					FileAccess.get_file_as_string(path)
