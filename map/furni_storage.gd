@@ -64,8 +64,10 @@ func accept_item(item: ItemNode) -> ItemNode:
 
 
 func play_activate():
-	if not $StaticBody3D/storageBox_v1/AnimationPlayer.is_playing():
-		$StaticBody3D/storageBox_v1/AnimationPlayer.play("furni_storage_box_activate")
+	# the fridge doesn't have this node
+	if has_node(^"StaticBody3D/storageBox_v1/AnimationPlayer"):
+		if not $StaticBody3D/storageBox_v1/AnimationPlayer.is_playing():
+			$StaticBody3D/storageBox_v1/AnimationPlayer.play("furni_storage_box_activate")
 
 
 func provide_item() -> ItemNode:
