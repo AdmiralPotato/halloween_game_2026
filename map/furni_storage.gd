@@ -136,6 +136,7 @@ func interact(player: Player):
 					node.store_global_transform()
 					node.transform = Transform3D()
 					node.animate_to_current_transform()
+					play_activate()
 		elif (
 			player.held_object is ItemNode
 			and player.held_object.stack
