@@ -18,7 +18,7 @@
 	{
 		"trigger_id": "made 100CC",
 		"trigger_type": "MONEY",
-		"value": 100,
+		"value": 1100,
 		"success_handler": "show_dialog",
 		"dialog": "dialogs/012_sold_100cc_worth_here_is_shop.json"
 	},

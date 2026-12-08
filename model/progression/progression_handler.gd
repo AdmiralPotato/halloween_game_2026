@@ -18,6 +18,21 @@ static func from_string(s: String) -> ProgressionHandler:
 static func from_path(p: String) -> ProgressionHandler:
 	return from_string(FileAccess.get_file_as_string(p))
 
+func get_save_state() -> Dictionary:
+	var completed := PackedStringArray()
+	for ev in events:
+		if ev.triggered:
+			completed.append(ev.name)
+	return {completed = completed}
+
+func set_save_state(save: Dictionary):
+	if 'completed' in save:
+		var comp_set := {}
+		for cmpl in save.completed:
+			comp_set[cmpl] = true
+		for ev in events:
+			ev.triggered = ev.name in comp_set
+
 func run_events():
 	print("run_events")
 	var triggered := 0

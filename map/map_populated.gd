@@ -11,3 +11,4 @@ func _ready() -> void:
 	)
 	Global.state.progress = \
 		ProgressionHandler.from_path("res://business/progression.json")
+	Global.state.gold = 1000

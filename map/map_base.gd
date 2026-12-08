@@ -59,6 +59,8 @@ func _ready():
 
 	build_storefront()
 	$SpawnCustomer.start(get_customer_spawn_time())
+	# perhaps a dev-oriented default but proper maps override this anyway
+	Global.state.gold = 100_000
 
 
 func _unhandled_input(event: InputEvent) -> void:

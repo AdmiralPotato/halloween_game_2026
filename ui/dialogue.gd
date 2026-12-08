@@ -1,3 +1,4 @@
+class_name Dialogue
 extends PanelContainer
 
 const PLACE_TO_SIZE_FLAG = {
@@ -12,6 +13,7 @@ signal stopped
 signal displayed
 
 @export var dialogue_scene: DialogueScene
+var scene_queue: Array[DialogueScene] = []
 var current_index: int = 0
 var shown_timebase: float = 0.0
 var cps: float = 15.0
@@ -24,6 +26,7 @@ var is_displaying: bool:
 
 
 func _ready() -> void:
+	Global.dialogue = self
 	if dialogue_scene:
 		start()
 
@@ -47,6 +50,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		get_viewport().set_input_as_handled()
 		rewind()
+
+
+func enqueue(scn: DialogueScene):
+	scene_queue.append(scn)
 
 
 func start(scn: DialogueScene = null):
@@ -141,6 +148,8 @@ func display(msg: DialogueMessage):
 
 func _process(delta: float) -> void:
 	if not visible:
+		if scene_queue:
+			start(scene_queue.pop_front())
 		return
 	shown_timebase += delta
 	if %DialogueText.visible_ratio < 1.0:

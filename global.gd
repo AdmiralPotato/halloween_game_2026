@@ -9,6 +9,7 @@ var player: Player
 var tilemap: Tilemap
 var shop_ui: Shop
 var cupcake_ui: CupcakeLinerOverlay
+var dialogue: Dialogue
 var show_touch_ui := true
 var camera_zoom := 0.5
 
@@ -46,8 +47,8 @@ func get_save_state() -> Dictionary:
 	}
 
 func set_save_state(save: Dictionary):
-	state.set_save_state(save.state)
 	get_tree().change_scene_to_file(save.map)
 	await get_tree().scene_changed
 	get_tree().current_scene.set_save_state(save.scene)
 	scene_change_info.path = save.map
+	state.set_save_state(save.state)  # after map setup, to load progress first

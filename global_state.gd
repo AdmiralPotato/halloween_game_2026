@@ -1,7 +1,7 @@
 class_name GlobalState
 extends Resource
 
-@export var gold: int = 10_000:
+@export var gold: int = 0:
 	set(new):
 		gold = new
 		emit_changed()
@@ -48,9 +48,11 @@ func get_save_state() -> Dictionary:
 		gold = gold,
 		recipes_used = recipes_used,
 		purchases_made = purchases_made,
+		progress = progress.get_save_state(),
 	}
 
 func set_save_state(d: Dictionary):
 	gold = d.get("gold", 10000)
 	recipes_used = d.get("recipes_used", {})
 	purchases_made = d.get("purchases_made", {})
+	progress.set_save_state(d.get("progress", {}))

@@ -29,8 +29,11 @@ func run():
 func log():
 	print("Would trigger progression event: ", self)
 
+const DIALOGUE_ROOT = "res://business/"
 func show_dialog():
-	print("Would play dialogue: ", data.get("dialog", "(none)"))
+	Global.dialogue.enqueue(
+		DialogueScene.from_path(DIALOGUE_ROOT + data.dialog)
+	)
 
 static func from_json(d: Dictionary) -> ProgressionEvent:
 	var pe: ProgressionEvent
