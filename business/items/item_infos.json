@@ -4,7 +4,8 @@
 		"sort": 100,
 		"storage_type": "BAG",
 		"categories": ["SHOP", "BASE"],
-		"buy_price": 1,
+		"buy_count": 100,
+		"cost_tier": 1,
 		"max_stack_size": 1,
 		"attributes": {
 			"pale": 1
@@ -15,7 +16,8 @@
 		"sort": 101,
 		"storage_type": "BAG",
 		"categories": ["SHOP", "BASE"],
-		"buy_price": 1,
+		"buy_count": 100,
+		"cost_tier": 1,
 		"max_stack_size": 1,
 		"attributes": {
 			"sweet": 2
@@ -26,7 +28,8 @@
 		"sort": 102,
 		"storage_type": "FRIDGE",
 		"categories": ["SHOP", "BASE"],
-		"buy_price": 1,
+		"buy_count": 60,
+		"cost_tier": 1,
 		"max_stack_size": 12,
 		"attributes": {}
 	},
@@ -35,7 +38,7 @@
 		"sort": 103,
 		"storage_type": "FRIDGE",
 		"categories": ["SHOP", "BASE"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 4,
 		"attributes": {
 			"pale": 2
@@ -46,7 +49,7 @@
 		"sort": 104,
 		"storage_type": "BAG",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": 4,
 		"attributes": {
 			"chocolatey": 2,
@@ -59,7 +62,7 @@
 		"sort": 180,
 		"storage_type": "CRATE",
 		"categories": ["SHOP"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 12,
 		"attributes": {
 			"chocolatey": 1
@@ -70,7 +73,7 @@
 		"sort": 181,
 		"storage_type": "CRATE",
 		"categories": ["SHOP"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": 12,
 		"attributes": {
 			"chocolatey": 1
@@ -81,7 +84,7 @@
 		"sort": 182,
 		"storage_type": "CRATE",
 		"categories": ["SHOP"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": 12,
 		"attributes": {
 			"chocolatey": 2
@@ -92,7 +95,9 @@
 		"sort": 200,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 2,
@@ -106,7 +111,9 @@
 		"sort": 201,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 2,
@@ -119,7 +126,9 @@
 		"sort": 202,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 2,
@@ -132,7 +141,9 @@
 		"sort": 203,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 2,
@@ -145,7 +156,9 @@
 		"sort": 204,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"nutty": 1,
@@ -157,7 +170,9 @@
 		"sort": 205,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 2,
@@ -170,7 +185,9 @@
 		"sort": 206,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 1,
@@ -183,7 +200,9 @@
 		"sort": 207,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 1,
@@ -197,7 +216,9 @@
 		"sort": 208,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"minty": 3,
@@ -210,7 +231,9 @@
 		"sort": 209,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"fruity": 2,
@@ -223,7 +246,9 @@
 		"sort": 210,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"purple": 1,
@@ -235,7 +260,9 @@
 		"sort": 211,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER"],
-		"buy_price": 4,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 4,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {
 			"purple": 2,
@@ -247,7 +274,9 @@
 		"sort": 400,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -256,7 +285,9 @@
 		"sort": 401,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -265,7 +296,9 @@
 		"sort": 402,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -274,7 +307,9 @@
 		"sort": 403,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -283,7 +318,9 @@
 		"sort": 404,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -292,7 +329,9 @@
 		"sort": 405,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -301,7 +340,9 @@
 		"sort": 406,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -310,7 +351,9 @@
 		"sort": 407,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -319,7 +362,9 @@
 		"sort": 408,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -328,7 +373,9 @@
 		"sort": 409,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -337,7 +384,9 @@
 		"sort": 410,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -346,7 +395,9 @@
 		"sort": 411,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -355,7 +406,9 @@
 		"sort": 412,
 		"storage_type": "JAR",
 		"categories": ["CUPCAKE_LINER"],
-		"buy_price": 2,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 2,
 		"max_stack_size": "FLAVORING_STACK_SIZE",
 		"attributes": {}
 	},
@@ -364,7 +417,8 @@
 		"sort": 513,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 5,
+		"buy_count": "FLOWER_BUY_COUNT",
+		"cost_tier": 5,
 		"max_stack_size": "CANDIED_FLOWERS_STACK_SIZE",
 		"attributes": {
 			"blue": 1,
@@ -376,7 +430,8 @@
 		"sort": 512,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 5,
+		"buy_count": "FLOWER_BUY_COUNT",
+		"cost_tier": 5,
 		"max_stack_size": "CANDIED_FLOWERS_STACK_SIZE",
 		"attributes": {
 			"red": 9,
@@ -388,7 +443,8 @@
 		"sort": 511,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 5,
+		"buy_count": "FLOWER_BUY_COUNT",
+		"cost_tier": 5,
 		"max_stack_size": "CANDIED_FLOWERS_STACK_SIZE",
 		"attributes": {
 			"yellow": 1,
@@ -400,7 +456,8 @@
 		"sort": 510,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 5,
+		"buy_count": "FLOWER_BUY_COUNT",
+		"cost_tier": 5,
 		"max_stack_size": "CANDIED_FLOWERS_STACK_SIZE",
 		"attributes": {
 			"pale": 2,
@@ -412,7 +469,7 @@
 		"sort": 500,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": "SPRINKLES_STACK_SIZE",
 		"attributes": {
 			"pop": 1
@@ -423,7 +480,7 @@
 		"sort": 501,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": "SPRINKLES_STACK_SIZE",
 		"attributes": {
 			"pale": 1,
@@ -435,7 +492,7 @@
 		"sort": 502,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": "SPRINKLES_STACK_SIZE",
 		"attributes": {
 			"pale": 1,
@@ -447,7 +504,7 @@
 		"sort": 503,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": "SPRINKLES_STACK_SIZE",
 		"attributes": {
 			"variegated": 1,
@@ -459,7 +516,7 @@
 		"sort": 520,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": "HARD_CANDY_SHAPES_STACK_SIZE",
 		"attributes": {
 			"pop": 1
@@ -470,7 +527,7 @@
 		"sort": 521,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": "HARD_CANDY_SHAPES_STACK_SIZE",
 		"attributes": {
 			"pop": 1
@@ -481,7 +538,7 @@
 		"sort": 522,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": "HARD_CANDY_SHAPES_STACK_SIZE",
 		"attributes": {
 			"variegated": 1,
@@ -493,7 +550,7 @@
 		"sort": 523,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DOODAD"],
-		"buy_price": 4,
+		"cost_tier": 4,
 		"max_stack_size": "HARD_CANDY_SHAPES_STACK_SIZE",
 		"attributes": {
 			"variegated": 1,
@@ -506,7 +563,7 @@
 		"sort": 381,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": 9,
 		"attributes": "from_recipe"
 	},
@@ -515,7 +572,7 @@
 		"sort": 380,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": 9,
 		"attributes": "from_recipe"
 	},
@@ -524,7 +581,7 @@
 		"sort": 382,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "MODIFIER", "DOODAD"],
-		"buy_price": 3,
+		"cost_tier": 3,
 		"max_stack_size": 9,
 		"attributes": "from_recipe"
 	},
@@ -533,7 +590,7 @@
 		"sort": 399,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DECORATION"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 4,
 		"attributes": "from_recipe"
 	},
@@ -542,7 +599,7 @@
 		"sort": 420,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DECORATION"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 4,
 		"attributes": "from_recipe"
 	},
@@ -551,7 +608,7 @@
 		"sort": 421,
 		"storage_type": "JAR",
 		"categories": ["SHOP", "DECORATION"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 4,
 		"attributes": "from_recipe"
 	},
@@ -560,7 +617,7 @@
 		"sort": 300,
 		"storage_type": "FRIDGE",
 		"categories": ["SHOP", "FILLING", "DECORATION"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
 	},
@@ -568,8 +625,8 @@
 		"human_name": "pastry cream",
 		"sort": 301,
 		"storage_type": "FRIDGE",
-		"categories": ["SHOP", "FILLING"],
-		"buy_price": 3,
+		"categories": ["FILLING"],
+		"cost_tier": 3,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
 	},
@@ -577,8 +634,8 @@
 		"human_name": "pudding",
 		"sort": 350,
 		"storage_type": "FRIDGE",
-		"categories": ["SHOP", "FILLING"],
-		"buy_price": 3,
+		"categories": ["FILLING"],
+		"cost_tier": 3,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
 	},
@@ -587,7 +644,7 @@
 		"sort": 800,
 		"storage_type": "FRIDGE",
 		"categories": ["SHOP", "BASE", "GOOP"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
 	},
@@ -596,7 +653,7 @@
 		"sort": 801,
 		"storage_type": "FRIDGE",
 		"categories": ["SHOP", "BASE", "GOOP"],
-		"buy_price": 2,
+		"cost_tier": 2,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
 	},
@@ -605,7 +662,7 @@
 		"sort": 900,
 		"storage_type": "CRATE",
 		"categories": ["SHOP", "PRODUCT"],
-		"buy_price": null,
+		"cost_tier": null,
 		"max_stack_size": 12,
 		"attributes": "from_recipe"
 	},
@@ -613,8 +670,8 @@
 		"human_name": "cupcake",
 		"sort": 901,
 		"storage_type": "FRIDGE",
-		"categories": ["SHOP", "PRODUCT"],
-		"buy_price": null,
+		"categories": ["PRODUCT"],
+		"cost_tier": null,
 		"max_stack_size": 6,
 		"attributes": "from_recipe"
 	},
@@ -622,8 +679,8 @@
 		"human_name": "cake",
 		"sort": 902,
 		"storage_type": "FRIDGE",
-		"categories": ["SHOP", "PRODUCT"],
-		"buy_price": null,
+		"categories": ["PRODUCT"],
+		"cost_tier": null,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
 	},
@@ -631,8 +688,8 @@
 		"human_name": "cake slice",
 		"sort": 903,
 		"storage_type": "FRIDGE",
-		"categories": ["SHOP", "PRODUCT"],
-		"buy_price": null,
+		"categories": ["PRODUCT"],
+		"cost_tier": null,
 		"max_stack_size": 6,
 		"attributes": "from_recipe"
 	},
@@ -648,7 +705,9 @@
 			"cookie_dough",
 			"cake_batter"
 		],
-		"buy_price": 1,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 1,
 		"max_stack_size": 1,
 		"attributes": {}
 	},
@@ -658,7 +717,9 @@
 		"storage_type": "CRATE",
 		"categories": ["SHOP", "CONTAINER"],
 		"allowed_contents": [ "cookie_dough", "cookie"],
-		"buy_price": 1,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 1,
 		"max_stack_size": 1,
 		"attributes": {}
 	},
@@ -668,7 +729,9 @@
 		"storage_type": "CRATE",
 		"categories": ["SHOP", "CONTAINER"],
 		"allowed_contents": [ "cake_batter", "cake"],
-		"buy_price": 1,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 1,
 		"max_stack_size": 1,
 		"attributes": {}
 	},
@@ -678,7 +741,9 @@
 		"storage_type": "CRATE",
 		"categories": ["SHOP", "CONTAINER"],
 		"allowed_contents": [ "cake_batter", "cupcake"],
-		"buy_price": 1,
+		"is_infinite": true,
+		"buy_count": "FLAVORING_BUY_COUNT",
+		"cost_tier": 1,
 		"max_stack_size": 1,
 		"attributes": {}
 	}

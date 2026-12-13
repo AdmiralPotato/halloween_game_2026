@@ -18,3 +18,4 @@ groups = PackedStringArray("candied_flowers")
 sort = 510
 allowed_contents = PackedStringArray()
 allowed_containers = PackedStringArray()
+buy_count = 6

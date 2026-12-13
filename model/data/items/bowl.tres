@@ -14,3 +14,5 @@ sort = 999
 allowed_contents = PackedStringArray("BASE", "MODIFIER", "frosting", "cookie_dough", "cake_batter")
 any_contents = false
 allowed_containers = PackedStringArray()
+buy_count = 100
+is_infinite = true

@@ -173,11 +173,6 @@ func _on_player_held_object_changed() -> void:
 
 
 func _on_shop_purchase_furni(furni: FurniInfo) -> void:
-	if Global.state.gold < furni.cost:
-		$GoldOverlay.flash()
-		return
-	Global.state.gold -= furni.cost
-	$GoldOverlay.flash(Color.WHITE)
 	var node: FurniNode = furni.scene.instantiate()
 	node.pack(Vector2i.ZERO)
 	node.transform = node.transform.scaled($Player.SMOL_FURNI)
@@ -186,17 +181,21 @@ func _on_shop_purchase_furni(furni: FurniInfo) -> void:
 
 
 func _on_shop_purchase_item(item: ItemInfo) -> void:
-	var full_cost := item.actual_cost * item.max_stack_size
-	if Global.state.gold < full_cost:
-		$GoldOverlay.flash()
-		return
-	$GoldOverlay.flash(Color.WHITE)
-	Global.state.gold -= item.actual_cost
-	var furni: FurniStorage = FURNI_STORAGE.instantiate()
-	furni.stack = ItemStack.new(item, item.buy_count)
+	var furni: FurniNode
+	if item.is_infinite:
+		furni = FURNI_SOURCE.instantiate()
+		furni.stack = ItemStack.new(item, 1)
+	else:
+		furni = FURNI_STORAGE.instantiate()
+		furni.stack = ItemStack.new(item, item.buy_count)
 	furni.pack(Vector2i.ZERO)
 	furni.transform = furni.transform.scaled($Player.SMOL_FURNI)
 	$Player.held_object = furni
+	hide_shop()
+
+
+func _on_shop_purchase_upgrade(upgrade: Shop.UpgradeData) -> void:
+	print('Upgrade purchased', upgrade)
 	hide_shop()
 
 

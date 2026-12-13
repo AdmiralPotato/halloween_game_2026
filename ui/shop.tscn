@@ -81,6 +81,17 @@ draw_focus_border = true
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="UpgradesLabel" type="Label" parent="VBoxContainer/ScrollContainer/Categories" unique_id=796609983]
+layout_mode = 2
+text = "Upgrades"
+label_settings = SubResource("LabelSettings_3o4ji")
+horizontal_alignment = 1
+
+[node name="Upgrades" type="HFlowContainer" parent="VBoxContainer/ScrollContainer/Categories" unique_id=1309744311]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
 [node name="FurnitureLabel" type="Label" parent="VBoxContainer/ScrollContainer/Categories" unique_id=1376911751]
 layout_mode = 2
 text = "Furniture & Appliances"

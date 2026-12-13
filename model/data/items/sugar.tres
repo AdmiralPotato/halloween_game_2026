@@ -15,3 +15,4 @@ groups = PackedStringArray()
 sort = 101
 allowed_contents = PackedStringArray()
 allowed_containers = PackedStringArray()
+buy_count = 100

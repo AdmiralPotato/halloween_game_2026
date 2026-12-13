@@ -120,10 +120,18 @@ const PER_CRAFT_BASE: float = 1.5
 ## Amount provided in a single purchase from the shop (if this item can be
 ## purchased there).
 @export var buy_count: int = 20
+## Determines whether it should spawn as a source node rather than a stack
+## when purchased from the shop
+@export var is_infinite: bool = false
 
 
+const BUY_COUNTS = {
+	DEFAULT_BUY_COUNT = 20,
+	FLOWER_BUY_COUNT = 6,
+	FLAVORING_BUY_COUNT = 100,
+}
 const MAX_STACK_SIZES = {
-	FLAVORING_STACK_SIZE = 6,
+	FLAVORING_STACK_SIZE = 10,
 	CANDIED_FLOWERS_STACK_SIZE = 8,
 	SPRINKLES_STACK_SIZE = 8,
 	HARD_CANDY_SHAPES_STACK_SIZE = 4,
@@ -137,10 +145,19 @@ static func from_json(label: String, d: Dictionary, variants: Dictionary = {}) -
 	info.categories.assign(d.get("categories", []).map(
 			func(cat: String): return Category[cat]
 	))
-	var price = d.get("buy_price")
-	info.cost_tier = price if price != null else 0
+
+	info.is_infinite = d.get("is_infinite", false)
+
+	var cost_tier = d.get("cost_tier")
+	info.cost_tier = cost_tier if cost_tier != null else 0
+
+	info.buy_count = BUY_COUNTS.DEFAULT_BUY_COUNT
 	if 'buy_count' in d:
-		info.buy_count = d.buy_count
+		if typeof(d.buy_count) == TYPE_STRING:
+			info.buy_count = BUY_COUNTS.get(d.buy_count, 1)
+		else:
+			info.buy_count = d.buy_count
+
 	var max_stack_size = d.get("max_stack_size", 1)
 	if typeof(max_stack_size) == TYPE_STRING:
 		max_stack_size = MAX_STACK_SIZES.get(max_stack_size, 1)

@@ -286,6 +286,7 @@ vertical_alignment = 1
 [connection signal="timeout" from="SpawnCustomer" to="." method="_on_spawn_customer_timeout"]
 [connection signal="purchase_furni" from="Shop" to="." method="_on_shop_purchase_furni"]
 [connection signal="purchase_item" from="Shop" to="." method="_on_shop_purchase_item"]
+[connection signal="purchase_upgrade" from="Shop" to="." method="_on_shop_purchase_upgrade"]
 [connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/Resume" to="PauseMenu" method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/Export" to="PauseMenu" method="_on_export_pressed"]
 [connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/ExportPNG" to="." method="_on_export_png_pressed"]

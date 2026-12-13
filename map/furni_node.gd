@@ -102,4 +102,4 @@ func _ready():
 	if get_parent() is Tilemap:
 		unpack((get_parent() as Tilemap).to_tile_point(global_position))
 	else:
-		pack((get_parent() as Tilemap).to_tile_point(global_position))
+		pack(Vector2i(-1,-1))

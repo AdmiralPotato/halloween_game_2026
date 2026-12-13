@@ -9,7 +9,7 @@ display_name = "raspberry flavoring"
 storage_type = 4
 categories = Array[int]([8, 1])
 cost_tier = 4
-max_stack_size = 6
+max_stack_size = 10
 attributes = Dictionary[int, int]({
 0: -1,
 1: 2,
@@ -19,3 +19,5 @@ groups = PackedStringArray("flavoring")
 sort = 201
 allowed_contents = PackedStringArray()
 allowed_containers = PackedStringArray()
+buy_count = 100
+is_infinite = true
