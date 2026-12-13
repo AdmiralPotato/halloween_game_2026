@@ -147,6 +147,7 @@ offset_transform_enabled = true
 layout_mode = 2
 max_value = 1.0
 step = 0.001
+value = 1.0
 
 [node name="Control" type="Control" parent="." unique_id=1763121740]
 custom_minimum_size = Vector2(64, 64)

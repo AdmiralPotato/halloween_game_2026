@@ -1,8 +1,8 @@
 class_name Player
 extends RigidBody3D
 
-const CAMERA_MIN = Vector3(0, 2.5, 0.5)
-const CAMERA_MAX = Vector3(0, 9, 4.5)
+const CAMERA_MIN = Vector3(0, 9, 4.5) ## Vector3(0, 2.5, 0.5)
+const CAMERA_MAX = Vector3(0, 30, 17) ## Vector3(0, 9, 4.5)
 
 const SMOL_ITEM = Vector3.ONE
 const SMOL_FURNI = Vector3.ONE * 0.6
