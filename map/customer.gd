@@ -158,11 +158,11 @@ class BuyFrom extends State:
 		return "BuyFrom:{0}".format([tile])
 
 	func tick(_delta: float) -> State:
-		var furni: FurniDisplayCase = Global.tilemap.get_furni(self.tile)
-		if not (furni and furni.item and furni.item.stack):
+		var furni := Global.tilemap.get_furni(self.tile)
+		if not (furni is FurniDisplayCase and furni.item and furni.item.stack):
 			return ChooseState.new(owner)
 		furni.item.store_global_transform()
-		var item_stack := furni.item.stack
+		var item_stack: ItemStack = furni.item.stack
 		var set_stack := func(stack: ItemStack):
 			if stack:
 				furni.item.stack = stack
