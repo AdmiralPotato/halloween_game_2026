@@ -58,7 +58,6 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 
-	build_storefront()
 	$SpawnCustomer.start(get_customer_spawn_time())
 	# perhaps a dev-oriented default but proper maps override this anyway
 	Global.state.gold = 100_000
@@ -87,23 +86,34 @@ func _notification(what: int) -> void:
 
 func build_storefront():
 	for x in range(number_of_tiles.x):
-		for y in range(number_of_tiles.y - 5, number_of_tiles.y):
+		for y in range(number_of_tiles.y - 6, number_of_tiles.y):
 			var pt = Vector2i(x, y)
 			var tile = null
 			match number_of_tiles.y - y:
+				6:
+					var tile_to_move_down = $Tilemap.swap_furni(pt, null)
+					if tile_to_move_down:
+						$Tilemap.swap_furni(pt + Vector2i(0, 1), tile_to_move_down)
 				5:
+					var existing = $Tilemap.get_furni(pt)
+					if existing:
+						continue
 					if number_of_tiles.x - x > 2:
 						# "wall"
 						tile = FURNI_LIST[x % FURNI_LIST.size()].instantiate()
+				4:
+					var tile_to_move_down = $Tilemap.swap_furni(pt, null)
+					if tile_to_move_down:
+						$Tilemap.swap_furni(pt + Vector2i(0, 1), tile_to_move_down)
 				3:
+					var existing = $Tilemap.get_furni(pt)
+					if existing:
+						continue
 					if x == 0:
 						tile = FURNI_REGISTER.instantiate()
 					else:
 						tile = FURNI_DISPLAYCASE.instantiate()
-			var old = $Tilemap.swap_furni(pt, tile)
-			if old:
-				var open = $Tilemap.pick_open_point()
-				$Tilemap.swap_furni(open, old)
+			$Tilemap.swap_furni(pt, tile)
 
 
 func update_floor():
@@ -156,6 +166,7 @@ func update_floor():
 	$GridMap.set_cell_item(Vector3i(-1,0,door_y+1), 7, wall_direction_east)
 	$GridMap.set_cell_item(Vector3i(x,0,door_y), 7, wall_direction_west)
 	$GridMap.set_cell_item(Vector3i(x,0,door_y+1), 8, wall_direction_west)
+	build_storefront()
 
 
 func _on_spawn_customer_timeout() -> void:
