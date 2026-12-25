@@ -83,7 +83,7 @@ func interact(_player: Player):
 
 
 ## Called by the tilemap when any adjacent tile is changed.
-func neighbor_changed(xy: Vector2i, old: FurniNode, new: FurniNode):
+func neighbor_changed(_xy: Vector2i, _old: FurniNode, _new: FurniNode):
 	pass
 
 
