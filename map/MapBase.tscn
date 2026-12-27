@@ -2,8 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dda6d1ohs1fbv" path="res://map/map_base.gd" id="1_2h6hj"]
 [ext_resource type="Script" uid="uid://brhfhuo7lsymv" path="res://map/tilemap.gd" id="2_oyrmm"]
+[ext_resource type="Texture2D" uid="uid://dre0epbqf0ylj" path="res://assets/poster_cookie.png" id="5_rf4j1"]
+[ext_resource type="Texture2D" uid="uid://cbeyhuw12w8xp" path="res://assets/poster_cupcake.png" id="6_1axar"]
 [ext_resource type="PackedScene" uid="uid://clov13w8bn0y8" path="res://ui/TouchScreenControls.tscn" id="6_6wia2"]
+[ext_resource type="Texture2D" uid="uid://cctc5cqhbr0xw" path="res://assets/poster_cake.png" id="7_mv0q8"]
 [ext_resource type="PackedScene" uid="uid://dymhfq74w0eir" path="res://ui/DebtMeter.tscn" id="8_e2be0"]
+[ext_resource type="Texture2D" uid="uid://c4her7rol8ehb" path="res://assets/poster_frosting.png" id="8_jgcxe"]
+[ext_resource type="Texture2D" uid="uid://b5jwp5uatlpp2" path="res://assets/poster_whipped_cream.png" id="9_hhxqe"]
+[ext_resource type="Texture2D" uid="uid://di2enip2p6pgb" path="res://assets/poster_choc_chips.png" id="9_jgcxe"]
 [ext_resource type="PackedScene" uid="uid://oja3kl3rps06" path="res://ui/main_menu.tscn" id="11_n4k6e"]
 [ext_resource type="PackedScene" uid="uid://v5tdiarwxe74" path="res://map/Player.tscn" id="11_scweb"]
 [ext_resource type="MeshLibrary" uid="uid://dki7gkkp1gpw8" path="res://assets/kitchen_mesh_library.meshlib" id="12_qr8jf"]
@@ -137,11 +143,41 @@ data = {
 }
 metadata/_edit_group_ = true
 
+[node name="PosterCookie" type="Sprite3D" parent="." unique_id=1070524919]
+transform = Transform3D(1, 0, 0, 0, 0.9883437, 0.15223865, 0, -0.15223865, 0.9883437, 1.6732588, 2.0540543, -0.30715472)
+pixel_size = 0.003
+texture = ExtResource("5_rf4j1")
+
+[node name="PosterCupcake" type="Sprite3D" parent="." unique_id=944052000]
+transform = Transform3D(1, 0, 0, 0, 0.9883437, 0.15223865, 0, -0.15223865, 0.9883437, 3.396878, 2.0540543, -0.30715472)
+pixel_size = 0.003
+texture = ExtResource("6_1axar")
+
+[node name="PosterCake" type="Sprite3D" parent="." unique_id=639440229]
+transform = Transform3D(1, 0, 0, 0, 0.9883437, 0.15223865, 0, -0.15223865, 0.9883437, 5.133047, 2.0540543, -0.30715472)
+pixel_size = 0.003
+texture = ExtResource("7_mv0q8")
+
+[node name="PosterFrosting" type="Sprite3D" parent="." unique_id=972500063]
+transform = Transform3D(1, 0, 0, 0, 0.9883437, 0.15223865, 0, -0.15223865, 0.9883437, 6.8789816, 2.0540543, -0.30715472)
+pixel_size = 0.003
+texture = ExtResource("8_jgcxe")
+
+[node name="PosterWhippedCream" type="Sprite3D" parent="." unique_id=108335842]
+transform = Transform3D(1, 0, 0, 0, 0.9883437, 0.15223865, 0, -0.15223865, 0.9883437, 8.64043, 2.0540543, -0.30715472)
+pixel_size = 0.003
+texture = ExtResource("9_hhxqe")
+
+[node name="PosterChocChips" type="Sprite3D" parent="." unique_id=948931879]
+transform = Transform3D(1, 0, 0, 0, 0.9883437, 0.15223865, 0, -0.15223865, 0.9883437, 10.404322, 2.0540543, -0.30715472)
+pixel_size = 0.003
+texture = ExtResource("9_jgcxe")
+
+[node name="DebugPanel" parent="." unique_id=249136689 instance=ExtResource("13_7yr34")]
+
 [node name="SpawnCustomer" type="Timer" parent="." unique_id=982563971]
 wait_time = 2.0
 one_shot = true
-
-[node name="DebugPanel" parent="." unique_id=249136689 instance=ExtResource("13_7yr34")]
 
 [node name="DebtMeter" parent="." unique_id=2069736029 instance=ExtResource("8_e2be0")]
 
