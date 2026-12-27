@@ -292,8 +292,7 @@ func accept(add: ItemStack) -> Dictionary:
 	# Products can have DECORATIONs and DOODADs added to their finishers property
 	if item.is_category(ItemInfo.Category.PRODUCT):
 		if (
-			add.item.is_category(ItemInfo.Category.DECORATION)
-			or add.item.is_category(ItemInfo.Category.DOODAD)
+			item.matches_finishers(add.item.categories)
 		):
 			finishers.append(add)
 			emit_changed()  # TODO: automatically cause this when contents mutate

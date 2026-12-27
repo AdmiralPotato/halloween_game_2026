@@ -293,9 +293,7 @@
       "cake_batter"
     ],
     "newAttributes": {},
-    "allowedModifiers": [
-      "cake_form"
-    ]
+    "allowedModifiers": []
   },
   {
     "output": "cake_slice",

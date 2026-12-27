@@ -22,6 +22,9 @@ enum Category {
 	CUPCAKE_LINER,
 	SHOP,
 	GOOP,
+	COOKIE_FINISHER,
+	CUPCAKE_FINISHER,
+	CAKE_FINISHER
 }
 
 enum Attribute {
@@ -110,6 +113,8 @@ const PER_CRAFT_BASE: float = 1.5
 ## Group names of items that can be put into this container, if the item itself
 ## allows it. Only relevant if not [any_contents].
 @export var allowed_contents: PackedStringArray = PackedStringArray()
+## Group names of items that can be put into finishers on this item as a product
+@export var allowed_finishers: Array[Category] = []
 ## If true, all contents are allowed, and allowed_contents is ignored.
 @export var any_contents: bool = true
 ## Group names of containers allowed to contain this item, if the container
@@ -143,6 +148,9 @@ static func from_json(label: String, d: Dictionary, variants: Dictionary = {}) -
 	info.display_name = d.get("human_name", "")
 	info.storage_type = StorageType[d.get("storage_type", "BAG")]
 	info.categories.assign(d.get("categories", []).map(
+			func(cat: String): return Category[cat]
+	))
+	info.allowed_finishers.assign(d.get("allowed_finishers", []).map(
 			func(cat: String): return Category[cat]
 	))
 
@@ -203,6 +211,12 @@ func matches_spec(spec: String) -> bool:
 func matches_any_spec(specs: PackedStringArray) -> bool:
 	for spec in specs:
 		if matches_spec(spec):
+			return true
+	return false
+
+func matches_finishers(cats: Array[Category]) -> bool:
+	for cat in cats:
+		if cat in allowed_finishers:
 			return true
 	return false
 

@@ -12,4 +12,5 @@ max_stack_size = 12
 groups = PackedStringArray()
 sort = 900
 allowed_contents = PackedStringArray()
+allowed_finishers = Array[int]([4, 5])
 allowed_containers = PackedStringArray()

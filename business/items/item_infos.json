@@ -598,7 +598,7 @@
 		"human_name": "piping bag",
 		"sort": 420,
 		"storage_type": "JAR",
-		"categories": ["SHOP", "DECORATION"],
+		"categories": ["SHOP", "CAKE_FINISHER"],
 		"cost_tier": 2,
 		"max_stack_size": 4,
 		"attributes": "from_recipe"
@@ -607,7 +607,7 @@
 		"human_name": "whipped cream piping bag",
 		"sort": 421,
 		"storage_type": "JAR",
-		"categories": ["SHOP", "DECORATION"],
+		"categories": ["SHOP", "CAKE_FINISHER"],
 		"cost_tier": 2,
 		"max_stack_size": 4,
 		"attributes": "from_recipe"
@@ -662,6 +662,7 @@
 		"sort": 900,
 		"storage_type": "CRATE",
 		"categories": ["SHOP", "PRODUCT"],
+		"allowed_finishers": ["DECORATION","DOODAD"],
 		"cost_tier": null,
 		"max_stack_size": 12,
 		"attributes": "from_recipe"
@@ -671,6 +672,7 @@
 		"sort": 901,
 		"storage_type": "FRIDGE",
 		"categories": ["PRODUCT"],
+		"allowed_finishers": ["DECORATION","DOODAD"],
 		"cost_tier": null,
 		"max_stack_size": 6,
 		"attributes": "from_recipe"
@@ -680,6 +682,7 @@
 		"sort": 902,
 		"storage_type": "FRIDGE",
 		"categories": ["PRODUCT"],
+		"allowed_finishers": ["DECORATION","DOODAD","CAKE_FINISHER"],
 		"cost_tier": null,
 		"max_stack_size": 1,
 		"attributes": "from_recipe"
@@ -689,6 +692,7 @@
 		"sort": 903,
 		"storage_type": "FRIDGE",
 		"categories": ["PRODUCT"],
+		"allowed_finishers": ["DECORATION","DOODAD","CAKE_FINISHER"],
 		"cost_tier": null,
 		"max_stack_size": 6,
 		"attributes": "from_recipe"

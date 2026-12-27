@@ -11,4 +11,5 @@ categories = Array[int]([2])
 groups = PackedStringArray()
 sort = 902
 allowed_contents = PackedStringArray()
+allowed_finishers = Array[int]([4, 5, 12])
 allowed_containers = PackedStringArray()

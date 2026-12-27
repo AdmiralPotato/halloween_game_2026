@@ -20,9 +20,6 @@
 [ext_resource type="Resource" uid="uid://cwvimk8q06x3u" path="res://model/data/items/chocolate_bar.tres" id="17_j1f7m"]
 [ext_resource type="PackedScene" uid="uid://cl7xh1lhn0u0b" path="res://map/FurniCountertop.tscn" id="18_0esxo"]
 [ext_resource type="Resource" uid="uid://dtpa5786bonsp" path="res://model/data/items/frosting.tres" id="19_e5tes"]
-[ext_resource type="Resource" uid="uid://c21pmt4yfpddq" path="res://model/data/items/lime_flavoring.tres" id="20_jvxnr"]
-[ext_resource type="Resource" uid="uid://bf5t4rvw72l23" path="res://model/data/items/hard_candy_bats.tres" id="21_tnto1"]
-[ext_resource type="Resource" uid="uid://cbhkv0c47w56h" path="res://model/data/items/cake_slice.tres" id="22_8x0ov"]
 [ext_resource type="PackedScene" uid="uid://do30vdu0sngt5" path="res://map/FurniOven.tscn" id="23_pe3tn"]
 [ext_resource type="PackedScene" uid="uid://dfjdkdlvlfocq" path="res://map/FurniCuttingboard.tscn" id="24_qkydn"]
 [ext_resource type="PackedScene" uid="uid://d1tp40f6bgvc6" path="res://map/FurniTrash.tscn" id="25_3cofo"]
@@ -172,55 +169,6 @@ combined_attributes = Dictionary[int, int]({
 2: 2,
 16: 2
 })
-metadata/_custom_type_script = "uid://n2r00hcbl3ul"
-
-[sub_resource type="Resource" id="Resource_nadkd"]
-script = ExtResource("4_8usld")
-item = ExtResource("20_jvxnr")
-combined_attributes = Dictionary[int, int]({
-4: 1,
-5: 1,
-16: 1,
-20: 2
-})
-metadata/_custom_type_script = "uid://n2r00hcbl3ul"
-
-[sub_resource type="Resource" id="Resource_fqyai"]
-script = ExtResource("4_8usld")
-item = ExtResource("19_e5tes")
-combined_attributes = Dictionary[int, int]({
-4: 1,
-5: 1,
-16: 1,
-20: 2
-})
-modifiers = Array[ExtResource("4_8usld")]([SubResource("Resource_nadkd")])
-metadata/_custom_type_script = "uid://n2r00hcbl3ul"
-
-[sub_resource type="Resource" id="Resource_he5u6"]
-script = ExtResource("4_8usld")
-item = ExtResource("21_tnto1")
-combined_attributes = Dictionary[int, int]({
-12: 1
-})
-metadata/_custom_type_script = "uid://n2r00hcbl3ul"
-
-[sub_resource type="Resource" id="Resource_r177p"]
-script = ExtResource("4_8usld")
-item = ExtResource("12_oe1s5")
-combined_attributes = Dictionary[int, int]({
-0: -2,
-1: 1,
-7: 1,
-16: 2
-})
-metadata/_custom_type_script = "uid://n2r00hcbl3ul"
-
-[sub_resource type="Resource" id="Resource_nodiv"]
-script = ExtResource("4_8usld")
-item = ExtResource("22_8x0ov")
-modifiers = Array[ExtResource("4_8usld")]([SubResource("Resource_r177p")])
-finishers = Array[ExtResource("4_8usld")]([SubResource("Resource_fqyai"), SubResource("Resource_he5u6")])
 metadata/_custom_type_script = "uid://n2r00hcbl3ul"
 
 [sub_resource type="Resource" id="Resource_n10fp"]
@@ -401,23 +349,6 @@ item = ExtResource("10_nc1fn")
 modifiers = Array[ExtResource("4_8usld")]([SubResource("Resource_vjff0")])
 metadata/_custom_type_script = "uid://n2r00hcbl3ul"
 
-[sub_resource type="Resource" id="Resource_xbvgi"]
-script = ExtResource("4_8usld")
-item = ExtResource("27_a6o1i")
-count = 2
-combined_attributes = Dictionary[int, int]({
-0: -1,
-6: 1,
-16: 2
-})
-metadata/_custom_type_script = "uid://n2r00hcbl3ul"
-
-[sub_resource type="Resource" id="Resource_ulqex"]
-script = ExtResource("4_8usld")
-item = ExtResource("10_nc1fn")
-modifiers = Array[ExtResource("4_8usld")]([SubResource("Resource_xbvgi")])
-metadata/_custom_type_script = "uid://n2r00hcbl3ul"
-
 [sub_resource type="Resource" id="Resource_71tmt"]
 script = ExtResource("4_8usld")
 item = ExtResource("27_a6o1i")
@@ -456,7 +387,7 @@ script = ExtResource("4_8usld")
 item = ExtResource("32_owuqv")
 metadata/_custom_type_script = "uid://n2r00hcbl3ul"
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wuaw2"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7n1t4"]
 resource_local_to_scene = true
 content_margin_left = 8.0
 content_margin_right = 8.0
@@ -516,116 +447,90 @@ initial_stack = SubResource("Resource_hye2e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 2.5)
 initial_stack = SubResource("Resource_utt7c")
 
-[node name="Furni2_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="13" unique_id=1771358725 instance=ExtResource("18_0esxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 8.5)
-
-[node name="Furni9_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="14" unique_id=215973244 instance=ExtResource("18_0esxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 8.5)
-initial_stack = SubResource("Resource_nodiv")
-
-[node name="Furni0_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="15" unique_id=260047684 instance=ExtResource("3_btyf6")]
+[node name="Furni0_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="13" unique_id=260047684 instance=ExtResource("3_btyf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 5.5)
 stack = SubResource("Resource_n10fp")
 
-[node name="Furni3_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="16" unique_id=1665512206 instance=ExtResource("23_pe3tn")]
+[node name="Furni3_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="14" unique_id=1665512206 instance=ExtResource("23_pe3tn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 5.5)
 
-[node name="Furni7_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="17" unique_id=2066948825 instance=ExtResource("24_qkydn")]
+[node name="Furni7_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="15" unique_id=2066948825 instance=ExtResource("24_qkydn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 5.5)
 
-[node name="Furni0_0" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="18" unique_id=1059279905 instance=ExtResource("25_3cofo")]
+[node name="Furni0_0" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="16" unique_id=1059279905 instance=ExtResource("25_3cofo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 
-[node name="Furni2_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="19" unique_id=572304545 instance=ExtResource("26_prk5d")]
+[node name="Furni2_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="17" unique_id=572304545 instance=ExtResource("26_prk5d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
 
-[node name="Furni5_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="20" unique_id=996284440 instance=ExtResource("18_0esxo")]
+[node name="Furni5_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="18" unique_id=996284440 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 2.5)
 initial_stack = SubResource("Resource_wjnrr")
 
-[node name="Furni5_3" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="21" unique_id=1991929786 instance=ExtResource("18_0esxo")]
+[node name="Furni5_3" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="19" unique_id=1991929786 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 3.5)
 initial_stack = SubResource("Resource_qqp70")
 
-[node name="Furni5_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="22" unique_id=1393068337 instance=ExtResource("18_0esxo")]
+[node name="Furni5_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="20" unique_id=1393068337 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 4.5)
 initial_stack = SubResource("Resource_aowxl")
 
-[node name="Furni4_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="23" unique_id=540266556 instance=ExtResource("18_0esxo")]
+[node name="Furni4_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="21" unique_id=540266556 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 4.5)
 initial_stack = SubResource("Resource_smlvm")
 
-[node name="Furni3_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="24" unique_id=1006280834 instance=ExtResource("18_0esxo")]
+[node name="Furni3_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="22" unique_id=1006280834 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 4.5)
 initial_stack = SubResource("Resource_ujhah")
 
-[node name="Furni7_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="25" unique_id=2009585183 instance=ExtResource("18_0esxo")]
+[node name="Furni7_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="23" unique_id=2009585183 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 2.5)
 initial_stack = SubResource("Resource_3qlmg")
 
-[node name="Furni8_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="26" unique_id=1901841430 instance=ExtResource("18_0esxo")]
+[node name="Furni8_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="24" unique_id=1901841430 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 2.5)
 initial_stack = SubResource("Resource_y45jq")
 
-[node name="Furni9_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="27" unique_id=843741389 instance=ExtResource("18_0esxo")]
+[node name="Furni9_2" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="25" unique_id=843741389 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 2.5)
 initial_stack = SubResource("Resource_t3tgg")
 
-[node name="Furni9_3" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="28" unique_id=654472349 instance=ExtResource("18_0esxo")]
+[node name="Furni9_3" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="26" unique_id=654472349 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 3.5)
 initial_stack = SubResource("Resource_jx7bd")
 
-[node name="Furni9_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="29" unique_id=866165527 instance=ExtResource("18_0esxo")]
+[node name="Furni9_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="27" unique_id=866165527 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 4.5)
 initial_stack = SubResource("Resource_v4ia5")
 
-[node name="Furni3_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="30" unique_id=388894037 instance=ExtResource("18_0esxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 8.5)
-
-[node name="Furni6_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="31" unique_id=1294705095 instance=ExtResource("18_0esxo")]
-transform = Transform3D(0.9999876, 3.9639076e-06, -0.0049782363, -3.9640286e-06, 1, -1.4489125e-08, 0.0049782363, 3.423279e-08, 0.9999876, 6.5, 0, 8.5)
-
-[node name="Furni4_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="32" unique_id=653336905 instance=ExtResource("18_0esxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 8.5)
-
-[node name="Furni0_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="33" unique_id=1055110965 instance=ExtResource("18_0esxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 8.5)
-
-[node name="Furni7_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="34" unique_id=2057124158 instance=ExtResource("18_0esxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 8.5)
-
-[node name="Furni8_8" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="35" unique_id=43495116 instance=ExtResource("18_0esxo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 8.5)
-initial_stack = SubResource("Resource_ulqex")
-
-[node name="Furni9_7" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="36" unique_id=161578514 instance=ExtResource("18_0esxo")]
+[node name="Furni9_7" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="28" unique_id=161578514 instance=ExtResource("18_0esxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 7.5)
 initial_stack = SubResource("Resource_61qub")
 
-[node name="Furni6_0" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="37" unique_id=2115998930 instance=ExtResource("29_13rp4")]
+[node name="Furni6_0" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="29" unique_id=2115998930 instance=ExtResource("29_13rp4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 0.5)
 stack = SubResource("Resource_rt6km")
 
-[node name="Furni4_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="38" unique_id=451696773 instance=ExtResource("3_btyf6")]
+[node name="Furni4_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="30" unique_id=451696773 instance=ExtResource("3_btyf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 5.5)
 stack = SubResource("Resource_vx881")
 
-[node name="Furni5_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="39" unique_id=520532962 instance=ExtResource("3_btyf6")]
+[node name="Furni5_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="31" unique_id=520532962 instance=ExtResource("3_btyf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 5.5)
 stack = SubResource("Resource_0oq58")
 
-[node name="Furni6_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="40" unique_id=420408634 instance=ExtResource("3_btyf6")]
+[node name="Furni6_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="32" unique_id=420408634 instance=ExtResource("3_btyf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 5.5)
 stack = SubResource("Resource_yyr8d")
 
-[node name="Furni7_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="41" unique_id=2014138953 instance=ExtResource("33_3fvnp")]
+[node name="Furni7_4" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="33" unique_id=2014138953 instance=ExtResource("33_3fvnp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 4.5)
 
-[node name="Furni9_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="42" unique_id=1614865178 instance=ExtResource("13_thvsr")]
+[node name="Furni9_5" parent="Tilemap" parent_id_path=PackedInt32Array(2127179981) index="34" unique_id=1614865178 instance=ExtResource("13_thvsr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 5.5)
 
 [node name="Player" parent="." index="3" unique_id=1707035649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6030058, 0, 3.3565109)
 
 [node name="GoldOverlay" parent="." index="16" unique_id=702785822]
-theme_override_styles/panel = SubResource("StyleBoxEmpty_wuaw2")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7n1t4")
