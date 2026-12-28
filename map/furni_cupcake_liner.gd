@@ -2,13 +2,18 @@
 class_name FurniCupcakeLiner
 extends FurniStation
 
+var interacting_player: Player = null
+
+
 func interact(player: Player):
+	interacting_player = player
 	Global.cupcake_ui.open()
 	Global.cupcake_ui.connect("select_liner", _on_select_liner)
 	Global.cupcake_ui.connect("cancel", _on_cancel)
 
 
 func unsubscribe() -> void:
+	interacting_player = null
 	Global.cupcake_ui.disconnect("select_liner", _on_select_liner)
 	Global.cupcake_ui.disconnect("cancel", _on_cancel)
 
@@ -23,7 +28,12 @@ func apply_new_liner_to_item(destination_stack: ItemStack, linter_stack: ItemSta
 
 func _on_select_liner(liner_modifier: ItemInfo) -> void:
 	print("OMG A LINER!!", liner_modifier)
-	var held = Global.player.held_object
+	if !interacting_player:
+		print("How was there no interacting player? Stopping before chaos")
+		return
+
+	var held = interacting_player.held_object
+	interacting_player = null
 	var liner_stack = ItemStack.new(liner_modifier)
 	if held and held.stack.item.matches_spec('cupcake_pan'):
 		var has_any_product := false
@@ -39,12 +49,10 @@ func _on_select_liner(liner_modifier: ItemInfo) -> void:
 		apply_new_liner_to_item(held.stack, liner_stack)
 	else:
 		print('But the player was not holding a cupcake or cupcake pan so it cannot be added')
-		#var new_item = ItemNode.make_node(liner_modifier)
-		#Global.player.held_object = new_item
-		#Global.player.held_object.stack.emit_changed()
 	unsubscribe()
 
 
 func _on_cancel() -> void:
 	print("Liner UI canceled")
+	interacting_player = null
 	unsubscribe()

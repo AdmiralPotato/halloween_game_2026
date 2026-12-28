@@ -1,3 +1,4 @@
+@tool
 class_name Player
 extends RigidBody3D
 
@@ -21,6 +22,19 @@ signal held_object_changed
 
 @export var input_enabled := true
 
+@export var color: Color = Color.WHITE:
+	set(c):
+		color = c
+		var mesh: MeshInstance3D = find_child('mage_mesh')
+		mesh.material_overlay = StandardMaterial3D.new()
+		mesh.material_overlay.blend_mode = StandardMaterial3D.BlendMode.BLEND_MODE_MUL
+		mesh.material_overlay.albedo_color = color
+		mesh.material_overlay.transparency = StandardMaterial3D.Transparency.TRANSPARENCY_ALPHA
+		mesh.material_overlay.alpha = 0.5
+
+var last_left_stick_motion: Vector2 = Vector2()
+var player_index: int = 0
+
 var in_rearrange_mode := false
 var indicator_color: Color:
 	get:
@@ -35,7 +49,7 @@ var pointing := Vector2i(0,0)
 @onready var hand_bone: int = skeleton.find_bone("handItem_R")
 @onready var mesh_node := $mage
 @onready var indicator := $InteractIndicator
-@onready var indicator_material: StandardMaterial3D = $InteractIndicator/target/target.material_overlay
+@onready var indicator_material: StandardMaterial3D = StandardMaterial3D.new()
 @onready var cursor: PlayerCursor = $PlayerCursor
 @onready var camera: Camera3D = $Dolly/Camera3D
 var held_object: BaseMapNode:
@@ -60,7 +74,7 @@ func set_source_location_from_tile(xy: Vector2i):
 	if pointed_furni:
 		source_location = {
 			tile = xy,
-			facing = Global.tilemap.basis_to_facing(pointed_furni.basis),
+			facing = Tilemap.basis_to_facing(pointed_furni.basis),
 		}
 	else:
 		source_location = {}
@@ -87,8 +101,22 @@ func set_save_state(save: Dictionary):
 
 
 func _ready():
-	Global.player = self
+	if Engine.is_editor_hint():
+		return
+	# need to make our own copy per player or the StandardMaterial3D gets shared between players
+	indicator_material.blend_mode = StandardMaterial3D.BlendMode.BLEND_MODE_ADD
+	indicator_material.albedo_color = Color.BLACK
+	indicator_material.emission_enabled = true
+	indicator_material.emission_energy_multiplier = 0.5
+	indicator_material.emission = indicator_color
+	$InteractIndicator/target/target.material_overlay = indicator_material
 	Global.request_debug_info.connect(register_debug_info)
+
+func set_index(index: int):
+	if Engine.is_editor_hint():
+		return
+	player_index = index
+	Global.players.set(index, self)
 
 
 func register_debug_info(_dp: DebugPanel):
@@ -101,6 +129,8 @@ func _show_popup(inode: ItemNode):
 
 
 func _physics_process(delta):
+	if Engine.is_editor_hint():
+		return
 	pointing = \
 			Global.tilemap.find_tile(position, basis.z, PICK_RANGE)
 	var world_pointing = Global.tilemap.to_world_point(pointing)
@@ -132,12 +162,14 @@ func _physics_process(delta):
 		cursor_last_item = null
 
 	hand_node.position = skeleton.get_bone_global_pose(hand_bone).origin
+	if !Global.multiplayer_enabled:
+		last_left_stick_motion = Input.get_vector(
+			"move_left", "move_right",
+			"move_up", "move_down"
+		)
 
 	var input_vec := (
-		Vector2(
-			Input.get_axis("move_left", "move_right"),
-			Input.get_axis("move_up", "move_down"),
-		)
+		last_left_stick_motion
 		if input_enabled else
 		Vector2.ZERO
 	)
@@ -160,10 +192,40 @@ func _physics_process(delta):
 		rotation.y += facing_delta * turn_speed * delta
 	indicator.rotation.y = -rotation.y
 
-
+var key_left := 0.0
+var key_right := 0.0
+var key_up := 0.0
+var key_down := 0.0
 func _unhandled_input(event: InputEvent) -> void:
 	if !input_enabled:
 		return
+	var intended_input_player_id = Global.input_device_to_player_map.get(event.device, 0)
+	if player_index != intended_input_player_id:
+		return # not for this player
+
+	# it took so much effort to work out the per-device equivalent to this:
+	# Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if event.is_action_pressed("move_left"):
+		key_left = event.get_action_strength("move_left")
+	if event.is_action_released("move_left"):
+		key_left = 0
+	if event.is_action_pressed("move_right"):
+		key_right = event.get_action_strength("move_right")
+	if event.is_action_released("move_right"):
+		key_right = 0
+	if event.is_action_pressed("move_up"):
+		key_up = event.get_action_strength("move_up")
+	if event.is_action_released("move_up"):
+		key_up = 0
+	if event.is_action_pressed("move_down"):
+		key_down = event.get_action_strength("move_down")
+	if event.is_action_released("move_down"):
+		key_down = 0
+	last_left_stick_motion = Vector2(
+		key_right - key_left,
+		key_down - key_up,
+	)
+
 	if event.is_action_pressed("toggle_rearrange"):
 		in_rearrange_mode = !in_rearrange_mode
 		get_parent().find_child('FurnitureMoveModeIndicator').visible = in_rearrange_mode
@@ -197,7 +259,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if old_held and held_object != old_held:
 			old_held.animate_to_current_transform()
 		get_viewport().set_input_as_handled()
-	
+
 	if event.is_action_pressed("ui_cancel"):
 		if held_object:
 			held_object.store_global_transform()

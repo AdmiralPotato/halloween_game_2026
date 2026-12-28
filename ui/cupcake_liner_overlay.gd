@@ -18,7 +18,8 @@ func _ready() -> void:
 
 func open() -> void:
 	visible = true
-	Global.player.input_enabled = false
+	for player in Global.players.values():
+		player.input_enabled = false
 	var first_liner = %Items.get_child(0)
 	first_liner.grab_focus()
 
@@ -30,7 +31,8 @@ func select(info: ItemInfo) -> void:
 
 func close() -> void:
 	visible = false
-	Global.player.input_enabled = true
+	for player in Global.players.values():
+		player.input_enabled = true
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -59,8 +59,8 @@ func enqueue(scn: DialogueScene):
 func start(scn: DialogueScene = null):
 	if scn:
 		dialogue_scene = scn
-	if Global.player:
-		Global.player.input_enabled = false
+	for player in Global.players.values():
+		player.input_enabled = false
 	show()
 	modulate = Color.TRANSPARENT
 	var tween = create_tween()
@@ -74,8 +74,8 @@ func stop():
 	tween.tween_property(self, ^"modulate", Color.TRANSPARENT, FADE_TIME)
 	tween.tween_callback(
 		func():
-			if Global.player:
-				Global.player.input_enabled = true
+			for player in Global.players.values():
+				player.input_enabled = true
 			hide()
 	)
 	stopped.emit()
@@ -117,12 +117,12 @@ func display_current():
 
 func display(msg: DialogueMessage):
 	displaying.emit()
-	
+
 	# Clear places
 	for place in %Places.get_children():
 		while place.get_child_count() > 0:
 			place.remove_child(place.get_child(0))
-	
+
 	# Instantiate actor scenes
 	var place = msg.speaker_place if msg.speaker_place else "CENTER"
 	if msg.speaker:
@@ -130,7 +130,7 @@ func display(msg: DialogueMessage):
 		%Places.get_node(place).add_child(node)
 		if msg.speaker_anim:
 			node.get_node(msg.speaker.animator).play(msg.speaker_anim)
-	
+
 	# Set text nodes
 	var spkr_name = msg.speaker_name if msg.speaker_name else (
 			msg.speaker.name if msg.speaker else ""
@@ -156,4 +156,4 @@ func _process(delta: float) -> void:
 		%DialogueText.visible_characters = int(shown_timebase * cps)
 		if %DialogueText.visible_ratio >= 1.0:
 			displayed.emit()
-	
+

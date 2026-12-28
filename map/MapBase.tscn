@@ -215,7 +215,6 @@ script = ExtResource("16_ots2d")
 
 [node name="PauseMenu" type="CenterContainer" parent="." unique_id=1681424694 groups=["dialogs"]]
 process_mode = 3
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -244,25 +243,107 @@ layout_mode = 2
 focus_neighbor_top = NodePath("../Exit to Menu")
 text = "Resume"
 
-[node name="Export" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=948274686]
-unique_name_in_owner = true
+[node name="SaveGame" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=948274686]
 layout_mode = 2
-text = "Export"
+text = "Save Game
+"
 
 [node name="ExportPNG" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=73162611]
-unique_name_in_owner = true
 layout_mode = 2
 text = "Export PNG of held item"
 
-[node name="ToggleLights" type="CheckBox" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1056558743]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Pretty light make phone cry"
-
 [node name="Exit to Menu" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1233873554]
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../Resume")
 text = "Exit to Menu"
+
+[node name="HSeparator" type="HSeparator" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=220309209]
+layout_mode = 2
+
+[node name="ToggleLights" type="CheckBox" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1056558743]
+layout_mode = 2
+text = "Pretty light make phone cry"
+alignment = 1
+
+[node name="LocalMultiplayer" type="CheckBox" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1329583969]
+layout_mode = 2
+text = "Local Multiplayer"
+alignment = 1
+
+[node name="InputInstructions" type="Label" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1607874646]
+layout_mode = 2
+text = "Press left and right to choose which input device controls which player"
+horizontal_alignment = 1
+
+[node name="PlayerCountHBoxContainer" type="HBoxContainer" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1632466352]
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer" unique_id=1219740087]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Player1" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer1" unique_id=1553575708]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "Player 1"
+
+[node name="PlayerInputLabel1" type="Label" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer1" unique_id=1181608799]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer" unique_id=2142367908]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Player2" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer2" unique_id=226061734]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "Player 2"
+
+[node name="PlayerInputLabel2" type="Label" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer2" unique_id=1236987467]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer" unique_id=1410772063]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Player3" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer3" unique_id=1797426409]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "Player 3"
+
+[node name="PlayerInputLabel3" type="Label" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer3" unique_id=352969641]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer" unique_id=1938846193]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Player4" type="Button" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer4" unique_id=1982410404]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0.6, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0.6, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "Player 4"
+
+[node name="PlayerInputLabel4" type="Label" parent="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer4" unique_id=867226835]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="SaveDialog" type="FileDialog" parent="PauseMenu" unique_id=62551534]
 unique_name_in_owner = true
@@ -324,9 +405,14 @@ vertical_alignment = 1
 [connection signal="purchase_item" from="Shop" to="." method="_on_shop_purchase_item"]
 [connection signal="purchase_upgrade" from="Shop" to="." method="_on_shop_purchase_upgrade"]
 [connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/Resume" to="PauseMenu" method="_on_resume_pressed"]
-[connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/Export" to="PauseMenu" method="_on_export_pressed"]
+[connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/SaveGame" to="PauseMenu" method="_on_export_pressed"]
 [connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/ExportPNG" to="." method="_on_export_png_pressed"]
-[connection signal="toggled" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/ToggleLights" to="." method="_on_toggle_lights"]
 [connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/Exit to Menu" to="PauseMenu" method="_on_exit_to_menu_pressed"]
+[connection signal="toggled" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/ToggleLights" to="." method="_on_toggle_lights"]
+[connection signal="toggled" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/LocalMultiplayer" to="PauseMenu" method="_on_local_multiplayer_toggled"]
+[connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer1/Player1" to="PauseMenu" method="_on_player_1_pressed" flags=18]
+[connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer2/Player2" to="PauseMenu" method="_on_player_2_pressed" flags=18]
+[connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer3/Player3" to="PauseMenu" method="_on_player_3_pressed" flags=18]
+[connection signal="pressed" from="PauseMenu/PanelContainer/MarginContainer/VBoxContainer/PlayerCountHBoxContainer/VBoxContainer4/Player4" to="PauseMenu" method="_on_player_4_pressed" flags=18]
 [connection signal="file_selected" from="PauseMenu/SaveDialog" to="PauseMenu" method="_on_save_dialog_file_selected"]
 [connection signal="file_selected" from="PauseMenu/SavePNGDialog" to="." method="_on_save_png_dialog_file_selected"]

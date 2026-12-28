@@ -5,7 +5,8 @@ var debug_panel: DebugPanel:
 		debug_panel = new
 		if new:
 			request_debug_info.emit(new)
-var player: Player
+var multiplayer_enabled := false
+var players: Dictionary[int,Player] = {}
 var tilemap: Tilemap
 var shop_ui: Shop
 var cupcake_ui: CupcakeLinerOverlay
@@ -17,6 +18,17 @@ var state := GlobalState.new()
 
 @onready var registry: Registry = load("res://model/data/registry.tres")
 var scene_change_info: Dictionary = {}
+
+var input_device_to_player_map: Dictionary[int, int] = {
+	0: 0, # default gamepad starts player0
+	16: 0, # keyboard starts player0
+}
+var player_color_map: Dictionary[int, Color] = {
+	0: Color.RED,
+	1: Color.GREEN,
+	2: Color.BLUE,
+	3: Color.ORANGE,
+}
 
 signal request_debug_info(panel: DebugPanel)
 

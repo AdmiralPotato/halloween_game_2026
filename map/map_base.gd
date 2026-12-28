@@ -54,6 +54,7 @@ func set_save_state(save: Dictionary):
 	$Player.set_save_state(save.player)
 
 func _ready():
+	$Player.set_index(0);
 	update_floor()
 	if Engine.is_editor_hint():
 		return
@@ -213,13 +214,15 @@ func _on_shop_purchase_upgrade(upgrade: Shop.UpgradeData) -> void:
 func show_shop ():
 	$TouchUI.visible = false
 	$Shop.open()
-	$Player.input_enabled = false
+	for player in Global.players.values():
+		player.input_enabled = false
 
 
 func hide_shop ():
 	$TouchUI.visible = true
 	$Shop.close()
-	$Player.input_enabled = true
+	for player in Global.players.values():
+		player.input_enabled = true
 
 
 func get_png_data_buffer () -> PackedByteArray:
