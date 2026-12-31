@@ -82,19 +82,6 @@ gravity_scale = 0.0
 linear_damp = 5.0
 script = ExtResource("1_qrya2")
 
-[node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=726062487]
-remote_path = NodePath("../Dolly")
-update_rotation = false
-update_scale = false
-
-[node name="Dolly" type="Node3D" parent="." unique_id=1835635565]
-top_level = true
-
-[node name="Camera3D" type="Camera3D" parent="Dolly" unique_id=2100699906]
-transform = Transform3D(1, 0, 0, 0, 0.49999994, 0.86602545, 0, -0.86602545, 0.49999994, 0, 30, 17)
-current = true
-fov = 22.0
-
 [node name="CapsuleCollision" type="CollisionShape3D" parent="." unique_id=1137736007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_el5rg")
@@ -175,7 +162,7 @@ bones/56/rotation = Quaternion(-0.06401812, -0.11667939, 0.1348449, 0.9818883)
 bones/57/position = Vector3(0.22830409, 0.11260602, -0.13098605)
 bones/57/rotation = Quaternion(-0.06401894, 0.11667968, -0.13484418, 0.98188823)
 
-[node name="mage_mesh" parent="mage/mage_bones/Skeleton3D" index="0" unique_id=376349180]
+[node name="mage_mesh" parent="mage/mage_bones/Skeleton3D" index="0" unique_id=1254461043]
 layers = 2
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=2145077579]
@@ -199,7 +186,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 [node name="target" parent="InteractIndicator" unique_id=383669348 instance=ExtResource("4_61hgk")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 1, 0)
 
-[node name="target" parent="InteractIndicator/target" index="0" unique_id=1321962631]
+[node name="target" parent="InteractIndicator/target" index="0" unique_id=1152886231]
 material_overlay = SubResource("StandardMaterial3D_61hgk")
 cast_shadow = 0
 

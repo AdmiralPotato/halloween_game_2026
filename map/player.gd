@@ -2,9 +2,6 @@
 class_name Player
 extends RigidBody3D
 
-const CAMERA_MIN = Vector3(0, 9, 4.5) ## Vector3(0, 2.5, 0.5)
-const CAMERA_MAX = Vector3(0, 30, 17) ## Vector3(0, 9, 4.5)
-
 const SMOL_ITEM = Vector3.ONE
 const SMOL_FURNI = Vector3.ONE * 0.6
 const PICK_RANGE = 0.75
@@ -15,8 +12,6 @@ signal held_object_changed
 @export var movement_force := 30
 ## How fast the birb wants to go when a given axis is maxed out
 @export var movement_speed := 8
-## How fast the camera can move in and out
-@export var camera_speed := 0.025
 ## How fast the birb wants to turn in RADIANS per second
 @export var turn_speed := TAU
 
@@ -29,8 +24,6 @@ signal held_object_changed
 		mesh.material_overlay = StandardMaterial3D.new()
 		mesh.material_overlay.blend_mode = StandardMaterial3D.BlendMode.BLEND_MODE_MUL
 		mesh.material_overlay.albedo_color = color
-		mesh.material_overlay.transparency = StandardMaterial3D.Transparency.TRANSPARENCY_ALPHA
-		mesh.material_overlay.alpha = 0.5
 
 var last_left_stick_motion: Vector2 = Vector2()
 var player_index: int = 0
@@ -51,7 +44,6 @@ var pointing := Vector2i(0,0)
 @onready var indicator := $InteractIndicator
 @onready var indicator_material: StandardMaterial3D = StandardMaterial3D.new()
 @onready var cursor: PlayerCursor = $PlayerCursor
-@onready var camera: Camera3D = $Dolly/Camera3D
 var held_object: BaseMapNode:
 	get:
 		if carry_node.get_child_count() > 0:
@@ -180,10 +172,6 @@ func _physics_process(delta):
 		0.0,
 		clamp(desired_z_motion - self.linear_velocity.z, -1.0, 1.0),
 	) * movement_force
-	var camera_input := Input.get_axis("camera_in", "camera_out")
-	if camera_input != 0:
-		Global.camera_zoom = clamp(Global.camera_zoom + (camera_input * camera_speed), 0, 1)
-	camera.position = lerp(CAMERA_MIN, CAMERA_MAX, Global.camera_zoom)
 	$AnimationTree.set(&"parameters/Carry/blend_position", input_vec.length())
 	$AnimationTree.set(&"parameters/NoCarry/blend_position", input_vec.length())
 	if Vector2(desired_x_motion, desired_z_motion).length() > 0.1:
@@ -230,10 +218,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		in_rearrange_mode = !in_rearrange_mode
 		get_parent().find_child('FurnitureMoveModeIndicator').visible = in_rearrange_mode
 		indicator_material.emission = indicator_color
-		get_viewport().set_input_as_handled()
-
-	if event.is_action_pressed("camera_reset"):
-		Global.camera_zoom = 0.5
 		get_viewport().set_input_as_handled()
 
 	if event.is_action_pressed("pickup"):

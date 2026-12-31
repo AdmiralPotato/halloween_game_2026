@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dda6d1ohs1fbv" path="res://map/map_base.gd" id="1_2h6hj"]
 [ext_resource type="Script" uid="uid://brhfhuo7lsymv" path="res://map/tilemap.gd" id="2_oyrmm"]
+[ext_resource type="PackedScene" uid="uid://dw222ee2f0ovn" path="res://map/CameraMultiPlayer.tscn" id="3_4x88f"]
 [ext_resource type="Texture2D" uid="uid://dre0epbqf0ylj" path="res://assets/poster_cookie.png" id="5_rf4j1"]
 [ext_resource type="Texture2D" uid="uid://cbeyhuw12w8xp" path="res://assets/poster_cupcake.png" id="6_1axar"]
 [ext_resource type="PackedScene" uid="uid://clov13w8bn0y8" path="res://ui/TouchScreenControls.tscn" id="6_6wia2"]
@@ -95,6 +96,8 @@ shape = SubResource("WorldBoundaryShape3D_a28pv")
 
 [node name="Player" parent="." unique_id=1707035649 instance=ExtResource("11_scweb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="CameraMultiPlayer" parent="." unique_id=851022740 instance=ExtResource("3_4x88f")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1716016636]
 environment = SubResource("Environment_el5rg")
