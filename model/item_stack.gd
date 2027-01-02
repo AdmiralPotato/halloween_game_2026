@@ -2,6 +2,12 @@
 class_name ItemStack
 extends Resource
 
+enum ContainerMode {
+	NONE,
+	RECIPE,
+	PRODUCT,
+}
+
 ## The kind of item in this stack. (NOTE: Setting this will reset the combined
 ## modifiers, but only for those modifers on the item. Generally, don't do this
 ## after forming the item stack; the only reason this occurs is to support the
@@ -67,6 +73,21 @@ var total_attributes: Dictionary[ItemInfo.Attribute, int]:
 		for attr in combined_attributes:
 			attrs[attr] = combined_attributes[attr] * count
 		return attrs
+
+var mode: ContainerMode:
+	get:
+		if contents.size() > 0:
+			var first_item = contents[0]
+			return detect_item_mode(first_item.item)
+		return ContainerMode.NONE
+
+static func detect_item_mode(_item: ItemInfo) -> ContainerMode:
+		if _item.matches_spec('PRODUCT'):
+			return ContainerMode.PRODUCT
+		# I guess that BASE is the common category that cake batter and cookie dough have that products do not, so I'll use that
+		elif _item.matches_spec('BASE'):
+			return ContainerMode.RECIPE
+		return ContainerMode.NONE
 
 static func get_stacks_cardinality(mods: Array[ItemStack]) -> Dictionary[ItemInfo, int]:
 	# XXX we can't always assume that the same named ItemInfo is the same
@@ -283,6 +304,11 @@ func accept(add: ItemStack) -> Dictionary:
 	if item.is_category(ItemInfo.Category.CONTAINER):
 		if not add.item.is_category(ItemInfo.Category.CONTAINER):
 			if not item.can_contain(add.item):
+				return {success = false, rest = add}
+			if (
+				mode != ContainerMode.NONE
+				and mode != detect_item_mode(add.item)
+			):
 				return {success = false, rest = add}
 			contents.append(add)
 			emit_changed()  # TODO: automatically cause this when contents mutate
