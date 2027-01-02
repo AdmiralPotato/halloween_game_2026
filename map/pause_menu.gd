@@ -78,6 +78,7 @@ func update_players():
 				parent_scene.remove_child(player)
 				Global.players.erase(player_index)
 			else:
+				player.color = Color.WHITE
 				player.set_index(0)
 		for device_id in Global.input_device_to_player_map:
 			Global.input_device_to_player_map.set(device_id, 0)
