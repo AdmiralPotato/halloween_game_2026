@@ -111,6 +111,7 @@ func update_stack_rendering():
 				if render_stack.item.matches_any_spec([
 					'cookie_dough',
 					'cake_batter',
+					'whipped_cream',
 				]):
 					render_stack_item_name += '_in_bowl'
 			render_contents = remaining_contents

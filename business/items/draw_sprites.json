@@ -8372,6 +8372,17 @@
 				"type": "sprite",
 				"mode": "mix",
 				"file": "TILES-other.png",
+				"x": 8,
+				"y": 2
+			}
+		}
+	},
+	"whipped_cream_in_bowl": {
+		"base": {
+			"root": {
+				"type": "sprite",
+				"mode": "mix",
+				"file": "TILES-other.png",
 				"x": 1,
 				"y": 2
 			}
